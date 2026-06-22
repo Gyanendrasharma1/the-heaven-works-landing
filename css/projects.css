@@ -1,0 +1,246 @@
+/* ==========================================================================
+   FEATURED PROJECTS SECTION (.projects-section)
+   ========================================================================== */
+
+:root {
+  --project-card-gap: 20px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --project-card-gap: 30px;
+  }
+}
+
+.projects-section {
+  background-color: #FFFFFF;
+  color: #111111;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.projects-container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .projects-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-container {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .projects-container {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+}
+
+/* Header typography styling to align with editorial, architectural luxury */
+.projects-header {
+  max-width: 600px;
+}
+
+.projects-subtitle {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(17, 17, 17, 0.65);
+  margin-bottom: 12px;
+}
+
+.projects-title {
+  font-family: var(--font-headings), serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #111111;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.projects-description {
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.65);
+}
+
+/* ==========================================================================
+   INFINITE MARQUEE SLIDER
+   ========================================================================== */
+
+.projects-marquee-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y; /* Prevent horizontal page scroll conflicts during swipe */
+  cursor: grab;
+}
+
+.projects-marquee-container:active {
+  cursor: grabbing;
+}
+
+.projects-marquee {
+  display: flex;
+  width: max-content;
+  overflow: hidden;
+  user-select: none;
+}
+
+.projects-marquee-inner {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--project-card-gap);
+  padding-right: var(--project-card-gap);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   PROJECT CARDS (9:16 Aspect Ratio with Sharp Corners)
+   ========================================================================== */
+
+.project-card {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 0; /* Sharp architectural corners */
+  /* Mobile: 2 visible cards (viewport width minus gap) */
+  width: calc((100vw - var(--project-card-gap)) / 2);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .project-card {
+    /* Tablet: 3 visible cards */
+    width: calc((100vw - (2 * var(--project-card-gap))) / 3);
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-card {
+    /* Desktop: 4.5 visible cards */
+    width: calc((100vw - (3.5 * var(--project-card-gap))) / 4.5);
+  }
+}
+
+@media (min-width: 1440px) {
+  .project-card {
+    /* Large Desktop: 5.5 visible cards */
+    width: calc((100vw - (4.5 * var(--project-card-gap))) / 5.5);
+  }
+}
+
+.project-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.75) 0%, rgba(17, 17, 17, 0.2) 50%, rgba(17, 17, 17, 0) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  border-radius: 0;
+  opacity: 0.9; /* Subtle overlay visible on mobile */
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  .project-overlay {
+    padding: 24px;
+  }
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  color: #FFFFFF;
+  transform: translateY(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-category {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 4px;
+}
+
+@media (min-width: 768px) {
+  .project-category {
+    font-size: 0.7rem;
+  }
+}
+
+.project-name {
+  font-family: var(--font-headings), serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   DESKTOP HOVER EFFECTS
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .project-overlay {
+    opacity: 0; /* Hidden initially on desktop, reveals on hover */
+    background: linear-gradient(to top, rgba(17, 17, 17, 0.85) 0%, rgba(17, 17, 17, 0.3) 50%, rgba(17, 17, 17, 0) 100%);
+  }
+
+  .project-info {
+    transform: translateY(15px); /* Slide up reveal */
+  }
+
+  .project-card:hover .project-image {
+    transform: scale(1.05); /* Image zoom: scale(1.05) */
+  }
+
+  .project-card:hover .project-overlay {
+    opacity: 1; /* Overlay fade in */
+  }
+
+  .project-card:hover .project-info {
+    transform: translateY(0); /* Reveal text info */
+  }
+}

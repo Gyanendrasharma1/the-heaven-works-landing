@@ -1,0 +1,297 @@
+/* ==========================================================================
+   STICKY STORYTELLING PROCESS SECTION
+   ========================================================================== */
+
+.process-section {
+  background-color: #FFFFFF;
+  color: #111111;
+  /* Mobile padding rules: 32px to 40px */
+  padding-top: 36px;
+  padding-bottom: 36px;
+  width: 100%;
+  border-top: 1px solid rgba(17, 17, 17, 0.08); /* Visual border separation */
+}
+
+/* Bulletproof overflow reset to guarantee position: sticky functions correctly */
+.process-section,
+.process-container,
+.process-journey {
+  overflow: visible !important;
+}
+
+@media (min-width: 768px) {
+  .process-section {
+    /* Tablet padding rules: 40px to 50px */
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .process-section {
+    /* Desktop padding rules: 50px to 60px */
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+}
+
+.process-container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .process-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .process-container {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .process-container {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+}
+
+/* ==========================================================================
+   SECTION HEADER (Typography & Spacing)
+   ========================================================================== */
+
+.process-header {
+  max-width: 650px;
+  margin-bottom: 32px;
+}
+
+.process-subtitle {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(17, 17, 17, 0.65);
+  margin-bottom: 8px; /* Label to Heading: 8px to 12px */
+}
+
+@media (min-width: 768px) {
+  .process-subtitle {
+    margin-bottom: 10px;
+  }
+}
+
+.process-title {
+  font-family: var(--font-headings), serif;
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #111111;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px; /* Heading to Description: 12px to 16px */
+}
+
+@media (min-width: 768px) {
+  .process-title {
+    margin-bottom: 14px;
+  }
+}
+
+.process-description {
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.65);
+}
+
+/* ==========================================================================
+   MOBILE & TABLET STACKED STORYTELLING LAYOUT
+   ========================================================================== */
+
+.process-journey {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.process-sticky-panel {
+  display: none; /* Hidden on mobile/tablet */
+}
+
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+  padding-top: 24px;
+}
+
+.process-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.process-step-num {
+  font-family: var(--font-headings), serif;
+  font-size: 2.25rem;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(17, 17, 17, 0.3); /* Subdued inactive color */
+  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-step-title {
+  font-family: var(--font-headings), serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: rgba(17, 17, 17, 0.45); /* Subdued inactive title */
+  letter-spacing: -0.01em;
+  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-step-desc {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.4); /* Subdued inactive description */
+  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile Active States */
+.process-step.active .process-step-num {
+  color: #111111;
+}
+
+.process-step.active .process-step-title {
+  color: #111111;
+}
+
+.process-step.active .process-step-desc {
+  color: rgba(17, 17, 17, 0.65);
+}
+
+.process-step-mobile-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.process-mobile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   DESKTOP STICKY STORYTELLING LAYOUT
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .process-journey {
+    display: grid;
+    grid-template-columns: 4.5fr 5.5fr; /* 45% left, 55% right columns */
+    gap: 60px;
+    align-items: stretch; /* Stretch columns so sticky left panel has track to stick within */
+    position: relative;
+  }
+
+  /* Left Sticky Visual Panel */
+  .process-sticky-panel {
+    display: block;
+    position: sticky;
+    top: 120px; /* Fixed relative to top of viewport */
+    width: 100%;
+    height: 440px; /* Elegant compact height (20-25% reduction, balanced visuals) */
+    overflow: hidden;
+  }
+
+  .process-image-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .process-desktop-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.02); /* Apple-style zoom scale effect */
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .process-desktop-img.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+  }
+
+  /* Right Scrolling Steps Column */
+  .process-steps {
+    gap: 0;
+  }
+
+  .process-step {
+    min-height: 360px; /* Highly compact height to remove excessive blank vertical gaps */
+    padding-top: 24px;
+    padding-bottom: 24px;
+    justify-content: center;
+    border-top: 1px solid rgba(17, 17, 17, 0.08);
+  }
+
+  .process-step:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .process-step:last-child {
+    padding-bottom: 8vh; /* Tightened exit scroll padding */
+  }
+
+  .process-step-content {
+    max-width: 460px;
+  }
+
+  .process-step-num {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+  }
+
+  .process-step-title {
+    font-size: 1.85rem;
+    margin-bottom: 6px;
+  }
+
+  .process-step-desc {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  /* Hide mobile images on desktop */
+  .process-step-mobile-media {
+    display: none;
+  }
+}

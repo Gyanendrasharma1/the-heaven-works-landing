@@ -1,0 +1,430 @@
+/* ==========================================================================
+   HERO BLOCK (.hero)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh; /* Mobile browser friendly viewport height */
+  overflow: hidden;
+  background-color: var(--color-bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    height: 100vh; /* Standard desktop height */
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   SLIDER & BACKGROUND IMAGES
+   ========================================================================== */
+
+.hero__slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero__slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  pointer-events: none;
+}
+
+.hero__slide--active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero__slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+}
+
+/* Subtle Ken Burns slow zoom effect on active slide */
+.hero__slide--active .hero__slide-image {
+  animation: kenBurns 5.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.06); /* Subtle scale for architectural editorial feel */
+  }
+}
+
+/* ==========================================================================
+   OVERLAYS, VIGNETTE & TRANSITION BLEND
+   ========================================================================== */
+
+/* Lighter Dark Overlay to keep image details and brightness */
+.hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(23, 23, 23, 0.25); /* Reduced opacity significantly */
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Subtle Vignette Radial Gradient */
+.hero__vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 40%, rgba(23, 23, 23, 0.5) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Bottom fade gradient to blend naturally with the next section */
+.hero__bottom-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15%;
+  background: linear-gradient(to bottom, rgba(23, 23, 23, 0) 0%, var(--color-bg-dark) 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   HERO CONTENT CONTAINER & POSITIONING
+   ========================================================================== */
+
+.hero__content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 100%;
+  padding: 88px 24px 24px 24px; /* Offset fixed mobile 72px header */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive alignment and widths */
+@media (min-width: 768px) {
+  .hero__content {
+    text-align: left;
+    align-items: flex-start;
+    padding: 140px 48px 80px 48px; /* Spacing from viewport bottom */
+    max-width: 650px;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__content {
+    max-width: 750px;
+    padding-left: 64px;
+    padding-top: 160px;
+    padding-bottom: 90px; /* Enhanced bottom breathing room */
+    position: static; /* Make .hero the positioned offset parent for absolute items */
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero__content {
+    max-width: 850px;
+    padding-left: 100px;
+    padding-top: 180px;
+    padding-bottom: 100px; /* Enhanced bottom breathing room */
+  }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+/* Badge */
+.hero__badge-wrapper {
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.hero__badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-accent);
+  
+  /* Entry Animation */
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp 1s var(--easing-premium) forwards;
+  animation-delay: 0.4s;
+}
+
+/* Typewriter Cursor */
+.typewriter-cursor {
+  color: rgba(255, 255, 255, 0.85);
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 300;
+  animation: typewriterCursorBlink 1s step-end infinite;
+}
+
+@keyframes typewriterCursorBlink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (min-width: 768px) {
+  .hero__badge-wrapper {
+    margin-bottom: 28px;
+  }
+  
+  .hero__badge {
+    font-size: clamp(1rem, 1.4vw, 1.35rem);
+    letter-spacing: 0.15em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__badge-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: max-content;
+    z-index: 10;
+    margin-bottom: 0;
+  }
+}
+
+/* Main Heading with line-by-line reveal & clamp limits */
+.hero__title {
+  font-family: var(--font-headings);
+  font-size: clamp(2rem, 7.5vw, 3.25rem); /* Scaled down for mobile safety */
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-primary-text);
+  margin-bottom: 20px;
+}
+
+.hero__title-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero__title-inner {
+  display: block;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: lineReveal 1.2s var(--easing-premium) forwards;
+}
+
+.hero__title-line:nth-child(1) .hero__title-inner {
+  animation-delay: 0.6s;
+}
+
+.hero__title-line:nth-child(2) .hero__title-inner {
+  animation-delay: 0.75s;
+}
+
+@media (min-width: 768px) {
+  .hero__title {
+    font-size: clamp(3.5rem, 8vw, 6.5rem); /* Original large size for desktops */
+    margin-bottom: 24px;
+  }
+}
+
+/* Subheading */
+.hero__subheading {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-secondary-text);
+  max-width: 580px;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1.2s var(--easing-premium) forwards;
+  animation-delay: 0.9s;
+}
+
+@media (min-width: 768px) {
+  .hero__subheading {
+    margin-bottom: 48px;
+  }
+}
+
+/* ==========================================================================
+   CALL-TO-ACTION BUTTONS
+   ========================================================================== */
+
+.hero__buttons {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 320px; /* Safe width on mobile */
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1.2s var(--easing-premium) forwards;
+  animation-delay: 1.05s;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .hero__buttons {
+    flex-direction: row;
+    width: auto;
+    max-width: none;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+}
+
+/* Base button styles */
+.hero__btn {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 16px 36px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 10;
+  width: 100%; /* Stacks full width in max-width wrapper on mobile */
+  transition: transform 0.5s var(--easing-premium),
+              box-shadow 0.5s var(--easing-premium),
+              color 0.5s var(--easing-premium),
+              background-color 0.5s var(--easing-premium),
+              border-color 0.5s var(--easing-premium);
+}
+
+@media (min-width: 768px) {
+  .hero__btn {
+    width: auto; /* Restores desktop auto sizing */
+    padding: 18px 36px;
+  }
+}
+
+/* Primary Button (Solid White) */
+.hero__btn--primary {
+  background-color: var(--color-primary-text);
+  color: var(--color-bg-dark);
+  border: 1px solid var(--color-primary-text);
+}
+
+.hero__btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+  background-color: var(--color-hover);
+  border-color: var(--color-hover);
+}
+
+/* Secondary Button (Outline with slide-in fill) */
+.hero__btn--secondary {
+  background-color: transparent;
+  color: var(--color-primary-text);
+  border: 1px solid var(--color-primary-text);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sliding Background fill effect */
+.hero__btn--secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-primary-text);
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--easing-premium);
+}
+
+.hero__btn--secondary:hover {
+  color: var(--color-bg-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.05);
+}
+
+.hero__btn--secondary:hover::before {
+  transform: scaleX(1);
+}
+
+
+
+/* ==========================================================================
+   PAGINATION DOTS
+   ========================================================================== */
+
+.hero__slider-dots-container {
+  position: absolute;
+  bottom: 24px; /* Lowered on mobile to avoid overlap */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .hero__slider-dots-container {
+    bottom: 50px;
+  }
+}
+
+.hero__slider-dots {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.hero__slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--color-primary-text);
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.5s var(--easing-premium), 
+              background-color 0.5s var(--easing-premium);
+}
+
+.hero__slider-dot:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.hero__slider-dot--active {
+  width: 28px; /* Smooth pill shape expansion */
+  background-color: var(--color-primary-text);
+}

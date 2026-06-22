@@ -1,0 +1,369 @@
+/* ==========================================================================
+   SERVICES SECTION (.services-section)
+   ========================================================================== */
+
+.services-section {
+  background-color: #FFFFFF;
+  color: #111111;
+  /* Mobile padding rules: 32px to 40px */
+  padding-top: 36px;
+  padding-bottom: 36px;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(17, 17, 17, 0.08); /* Visual separation from Projects section */
+}
+
+@media (min-width: 768px) {
+  .services-section {
+    /* Tablet padding rules: 40px to 50px */
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-section {
+    /* Desktop padding rules: 48px to 60px */
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+}
+
+.services-container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .services-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-container {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .services-container {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+}
+
+/* ==========================================================================
+   SECTION HEADER (Typography & Spacings)
+   ========================================================================== */
+
+.services-header {
+  max-width: 650px;
+  /* Description to Layout: 24px to 32px */
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .services-header {
+    margin-bottom: 32px;
+  }
+}
+
+.services-subtitle {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(17, 17, 17, 0.65);
+  /* Label to Heading: 8px to 12px */
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .services-subtitle {
+    margin-bottom: 10px;
+  }
+}
+
+.services-title {
+  font-family: var(--font-headings), serif;
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #111111;
+  letter-spacing: -0.02em;
+  /* Heading to Description: 12px to 16px */
+  margin-bottom: 12px;
+}
+
+@media (min-width: 768px) {
+  .services-title {
+    margin-bottom: 14px;
+  }
+}
+
+.services-description {
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.65);
+}
+
+/* ==========================================================================
+   MOBILE & TABLET (Accordion Layout)
+   ========================================================================== */
+
+.services-showcase {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.service-item {
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+  /* Service Item Spacing: 16px to 24px */
+  padding-top: 16px;
+  padding-bottom: 16px;
+  cursor: pointer;
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-item:last-child {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.service-item-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.service-num {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(17, 17, 17, 0.6);
+  width: 24px;
+}
+
+.service-name {
+  font-family: var(--font-headings), serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 400;
+  color: rgba(17, 17, 17, 0.75); /* Default rich dark grey */
+  flex-grow: 1;
+  transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-item.active .service-name {
+  color: #111111; /* Active state is solid dark */
+}
+
+.service-arrow {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-arrow::before,
+.service-arrow::after {
+  content: '';
+  position: absolute;
+  background-color: #111111;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Plus/Minus icon */
+.service-arrow::before {
+  width: 10px;
+  height: 1.5px;
+}
+
+.service-arrow::after {
+  width: 1.5px;
+  height: 10px;
+}
+
+.service-item.active .service-arrow::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+/* Accordion Content */
+.service-item-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-item.active .service-item-content {
+  max-height: 550px; /* Safe upper bound for text + image */
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 12px;
+}
+
+.service-text {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.65);
+  margin-bottom: 14px;
+}
+
+.service-mobile-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.service-mobile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hide desktop split visuals by default */
+.services-visuals-panel {
+  display: none;
+}
+
+/* ==========================================================================
+   DESKTOP (Split-Panel Layout)
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .services-showcase {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .service-item {
+    /* Service Item Spacing: 16px to 24px */
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  /* Disable accordion styles on desktop */
+  .service-item-content {
+    display: none !important;
+  }
+
+  .service-arrow {
+    display: none;
+  }
+
+  /* Interaction Visual feedback */
+  .service-item.active .service-name {
+    color: #111111; /* Active state gets full contrast (darkest item) */
+  }
+
+  .service-item:hover .service-name {
+    color: rgba(17, 17, 17, 0.9); /* Hover gets increased contrast, but less than active */
+  }
+
+  .service-item:not(.active) .service-name {
+    color: rgba(17, 17, 17, 0.75); /* Inactive list items get richer dark grey */
+  }
+
+  .service-item:not(:hover):not(.active) .service-name {
+    color: rgba(17, 17, 17, 0.75); /* Inactive list items get richer dark grey */
+  }
+
+  /* Show desktop visuals panel */
+  .services-visuals-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 100px;
+  }
+
+  .services-images-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.3 / 1; /* Slightly taller aspect ratio, matching services list height */
+    overflow: hidden;
+  }
+
+  .services-image-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .service-visual-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.02) translateY(5px);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-visual-img.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    z-index: 2;
+  }
+
+  /* Desktop Descriptions */
+  .services-descriptions-container {
+    position: relative;
+    min-height: 70px;
+  }
+
+  .service-desc-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .service-desc-item.active {
+    opacity: 1;
+    transform: translateY(0);
+    position: relative;
+    pointer-events: auto;
+  }
+
+  .service-desc-item p {
+    font-family: var(--font-body), sans-serif;
+    font-size: 1.025rem;
+    line-height: 1.6;
+    color: rgba(17, 17, 17, 0.65);
+    margin: 0;
+  }
+}

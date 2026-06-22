@@ -1,0 +1,243 @@
+/* ==========================================================================
+   ABOUT SECTION (.about-section)
+   ========================================================================== */
+
+.about-section {
+  background-color: #FFFFFF;
+  color: #111111;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+@media (min-width: 1024px) {
+  .about-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+.about-container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .about-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-container {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .about-container {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+}
+
+/* ==========================================================================
+   SECTION HEADER
+   ========================================================================== */
+
+.about-header {
+  max-width: 650px;
+  margin-bottom: 0;
+  order: 1;
+}
+
+@media (min-width: 1024px) {
+  .about-header {
+    order: unset;
+  }
+}
+
+.about-subtitle {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(17, 17, 17, 0.65);
+  margin-bottom: 8px;
+}
+
+.about-title {
+  font-family: var(--font-headings), serif;
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #111111;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.about-description {
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.65);
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE
+   ========================================================================== */
+
+/* Mobile First: Header -> Image -> Founder Story */
+.about-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 40px;
+    align-items: start; /* Standard Grid top-alignment value (prevents stretch/centering) */
+  }
+}
+
+/* ==========================================================================
+   FOUNDER IMAGE
+   ========================================================================== */
+
+.about-image-column {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  order: 2;
+}
+
+@media (min-width: 1024px) {
+  .about-image-column {
+    justify-content: flex-end;
+    order: unset;
+    position: sticky;
+    top: 90px;
+  }
+}
+
+.about-image-wrapper {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  background-color: rgba(17, 17, 17, 0.02);
+}
+
+.about-founder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   CONTENT COLUMN (Left Side on Desktop)
+   ========================================================================== */
+
+.about-content {
+  display: contents;
+}
+
+@media (min-width: 1024px) {
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+}
+
+.about-founder-story {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  order: 3;
+}
+
+@media (min-width: 1024px) {
+  .about-founder-story {
+    order: unset;
+  }
+}
+
+.about-founder-label {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(17, 17, 17, 0.65);
+  margin-bottom: 4px;
+}
+
+.about-founder-title {
+  font-family: var(--font-headings), serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  color: #111111;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.about-founder-text {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.65);
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+
+.about-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s var(--easing-premium),
+              transform 1.2s var(--easing-premium);
+  will-change: opacity, transform;
+}
+
+.about-reveal.about-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-reveal--delay-1 {
+  transition-delay: 0.12s;
+}
+
+.about-reveal--delay-2 {
+  transition-delay: 0.24s;
+}
+
+.about-reveal--delay-3 {
+  transition-delay: 0.36s;
+}
+
+.about-reveal--delay-4 {
+  transition-delay: 0.48s;
+}

@@ -1,0 +1,411 @@
+/* ==========================================================================
+   NAVBAR BLOCK (.navbar)
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10000; /* Stays above all hero and page content */
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0);
+  transition: background-color var(--transition-normal), 
+              border-color var(--transition-normal), 
+              backdrop-filter var(--transition-normal),
+              height var(--transition-normal);
+  height: 64px; /* Mobile Navbar Height */
+  display: flex;
+  align-items: center;
+  
+  /* Initial Page Load Animation */
+  opacity: 0;
+  animation: fadeDown 1s var(--easing-premium) forwards;
+}
+
+/* Scrolled State */
+.navbar--scrolled {
+  background-color: var(--color-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom-color: var(--color-border);
+}
+
+/* Contained Layout Width */
+.navbar__container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ==========================================================================
+   LOGO
+   ========================================================================== */
+
+.navbar__logo-link {
+  display: flex;
+  align-items: center;
+  z-index: 10010; /* Above drawer */
+}
+
+.navbar__logo {
+  height: 38px; /* Mobile Logo Height */
+  width: auto;
+  transition: height var(--transition-normal);
+}
+
+/* ==========================================================================
+   NAVIGATION LINKS (DESKTOP)
+   ========================================================================== */
+
+.navbar__menu {
+  display: none; /* Hidden on mobile */
+  gap: 40px;
+  align-items: center;
+}
+
+.navbar__link {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-primary-text);
+  padding: 8px 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Elegant Center Grow Underline Hover Effect */
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-primary-text);
+  transition: width 0.4s var(--easing-premium), left 0.4s var(--easing-premium);
+}
+
+.navbar__link:hover {
+  color: var(--color-hover);
+}
+
+.navbar__link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ==========================================================================
+   CTA ACTIONS & BUTTON (DESKTOP)
+   ========================================================================== */
+
+.navbar__actions {
+  display: none; /* Hidden on mobile */
+}
+
+.navbar__cta-btn {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-primary-text);
+  border: 1px solid var(--color-primary-text);
+  padding: 12px 28px;
+  background-color: transparent;
+  transition: background-color var(--transition-normal),
+              color var(--transition-normal),
+              border-color var(--transition-normal),
+              box-shadow var(--transition-normal),
+              transform var(--transition-normal);
+  cursor: pointer;
+}
+
+.navbar__cta-btn:hover {
+  background-color: var(--color-primary-text);
+  color: var(--color-bg-dark);
+  border-color: var(--color-primary-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   MOBILE BURGER TOGGLE
+   ========================================================================== */
+
+.navbar__toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10010; /* Above drawer */
+  padding: 0;
+}
+
+.navbar__toggle-bar {
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-primary-text);
+  transition: transform 0.4s var(--easing-premium), 
+              opacity 0.3s ease, 
+              background-color 0.4s ease;
+}
+
+/* Morph to "X" when active */
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar {
+  background-color: var(--color-accent);
+}
+
+/* ==========================================================================
+   MOBILE OFF-CANVAS DRAWER OVERLAY
+   ========================================================================== */
+
+.navbar__drawer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 20000; /* Stays on top of main navbar and hero elements */
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 0.5s;
+}
+
+.navbar__drawer[aria-hidden="false"] {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s 0s;
+}
+
+/* Semi-transparent Backdrop Overlay */
+.navbar__drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.5s var(--easing-premium);
+}
+
+.navbar__drawer[aria-hidden="false"] .navbar__drawer-backdrop {
+  opacity: 1;
+}
+
+/* Slide-in Right Side Panel */
+.navbar__drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 85vw;
+  max-width: 340px;
+  height: 100%;
+  background-color: #111111; /* Dark background as requested */
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.navbar__drawer[aria-hidden="false"] .navbar__drawer-panel {
+  transform: translateX(0);
+}
+
+/* Drawer Header */
+.navbar__drawer-header {
+  height: 72px; /* Enforces mobile header height */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--color-border); /* Premium subtle border */
+}
+
+.navbar__drawer-logo-link {
+  display: flex;
+  align-items: center;
+}
+
+/* Restore logo to its natural white state (no invert filter) */
+.navbar__drawer-header .navbar__logo {
+  height: 40px;
+  width: auto;
+}
+
+/* Close Icon Button */
+.navbar__drawer-close-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #FFFFFF; /* White close button for contrast */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar__drawer-close-btn:hover {
+  color: var(--color-accent);
+  transform: scale(1.05);
+}
+
+/* Drawer Content & Navigation links */
+.navbar__drawer-content {
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.navbar__drawer-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 32px; /* Elegant vertical spacing */
+}
+
+.navbar__drawer-link {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 4vw, 1.4rem); /* Premium elegant size scale */
+  font-weight: 500;
+  color: #FFFFFF; /* White links */
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease, padding-left 0.3s var(--easing-premium);
+  display: inline-block;
+}
+
+.navbar__drawer-link:hover {
+  color: var(--color-accent);
+  padding-left: 8px; /* Smooth elegant shift */
+}
+
+/* CTA Button ("Book Consultation") */
+.navbar__drawer-cta-btn {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-bg-dark); /* Dark text on white button */
+  background-color: var(--color-primary-text); /* White solid button */
+  width: 100%;
+  height: 52px; /* Enforces height */
+  margin-top: 40px; /* Spacing */
+  border: 1px solid var(--color-primary-text);
+  border-radius: 0px; /* Premium classic boxy styling to match main layout */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color var(--transition-normal),
+              color var(--transition-normal),
+              border-color var(--transition-normal),
+              transform var(--transition-normal),
+              box-shadow var(--transition-normal);
+  cursor: pointer;
+}
+
+.navbar__drawer-cta-btn:hover {
+  background-color: transparent;
+  color: var(--color-primary-text);
+  border-color: var(--color-primary-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVENESS)
+   ========================================================================== */
+
+/* Tablet (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar {
+    height: 72px; /* Slightly reduced height for Tablet */
+  }
+  .navbar__logo {
+    height: 42px; /* Smaller logo for Tablet */
+  }
+}
+
+/* Laptop (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar {
+    height: 80px; /* Reduced navbar height */
+  }
+  .navbar__logo {
+    height: 46px; /* Slightly smaller logo */
+  }
+  .navbar__menu {
+    display: flex;
+    gap: 24px; /* Reduced gap between items to prevent overflow */
+  }
+  .navbar__cta-btn {
+    padding: 10px 20px; /* Reduced CTA button padding */
+  }
+  .navbar__actions {
+    display: block;
+  }
+  .navbar__toggle {
+    display: none;
+  }
+}
+
+/* Desktop (1200px+) */
+@media (min-width: 1200px) {
+  .navbar {
+    height: 88px; /* Desktop Navbar Height */
+  }
+  
+  .navbar__logo {
+    height: 56px; /* Desktop Logo Height */
+  }
+
+  .navbar__container {
+    padding: 0 32px;
+  }
+  
+  .navbar__menu {
+    display: flex;
+    gap: 40px; /* Standard spacing */
+  }
+  
+  .navbar__cta-btn {
+    padding: 12px 28px; /* Standard padding */
+  }
+  
+  .navbar__actions {
+    display: block;
+  }
+  
+  .navbar__toggle {
+    display: none;
+  }
+}
+
+/* Large Desktop (Min Width: 1440px) */
+@media (min-width: 1440px) {
+  .navbar__container {
+    padding: 0 48px;
+  }
+}
