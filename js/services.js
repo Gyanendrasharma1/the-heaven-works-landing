@@ -95,7 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const triggerElement = header || item;
     
     triggerElement.addEventListener('click', (e) => {
-      // If header link click, let it trigger but prevent page jump
       if (isDesktop()) {
         switchServiceDesktop(index);
       } else {

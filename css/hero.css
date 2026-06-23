@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HERO BLOCK (.hero)
+   HERO BLOCK (.hero) - Premium Livspace-Inspired Bright Redesign
    ========================================================================== */
 
 .hero {
@@ -10,13 +10,11 @@
   background-color: var(--color-bg-dark);
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 
 @media (min-width: 768px) {
   .hero {
-    height: 100vh; /* Standard desktop height */
-    justify-content: flex-start;
+    height: 100vh;
   }
 }
 
@@ -57,7 +55,6 @@
   transform: scale(1);
 }
 
-/* Subtle Ken Burns slow zoom effect on active slide */
 .hero__slide--active .hero__slide-image {
   animation: kenBurns 5.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
@@ -67,94 +64,82 @@
     transform: scale(1.0);
   }
   100% {
-    transform: scale(1.06); /* Subtle scale for architectural editorial feel */
+    transform: scale(1.06);
   }
 }
 
 /* ==========================================================================
-   OVERLAYS, VIGNETTE & TRANSITION BLEND
+   OVERLAYS & GRADIENTS (Ensuring text readability + bright aesthetic)
    ========================================================================== */
 
-/* Lighter Dark Overlay to keep image details and brightness */
 .hero__overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(23, 23, 23, 0.25); /* Reduced opacity significantly */
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%);
   z-index: 2;
   pointer-events: none;
 }
 
-/* Subtle Vignette Radial Gradient */
-.hero__vignette {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, transparent 40%, rgba(23, 23, 23, 0.5) 100%);
-  z-index: 3;
-  pointer-events: none;
-}
-
-/* Bottom fade gradient to blend naturally with the next section */
 .hero__bottom-gradient {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 15%;
-  background: linear-gradient(to bottom, rgba(23, 23, 23, 0) 0%, var(--color-bg-dark) 100%);
+  height: 20%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--color-bg-light) 100%);
   z-index: 4;
   pointer-events: none;
 }
 
 /* ==========================================================================
-   HERO CONTENT CONTAINER & POSITIONING
+   HERO TWO-COLUMN CONTAINER
    ========================================================================== */
 
-.hero__content {
+.hero__container {
   position: relative;
-  z-index: 5;
+  max-width: 1400px;
   width: 100%;
-  max-width: 100%;
-  padding: 88px 24px 24px 24px; /* Offset fixed mobile 72px header */
-  text-align: center;
-  display: flex;
-  flex-direction: column;
+  margin: 0 auto;
+  padding: 88px 24px 24px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
   align-items: center;
-  justify-content: center;
-}
-
-/* Responsive alignment and widths */
-@media (min-width: 768px) {
-  .hero__content {
-    text-align: left;
-    align-items: flex-start;
-    padding: 140px 48px 80px 48px; /* Spacing from viewport bottom */
-    max-width: 650px;
-    margin-left: 0;
-  }
+  z-index: 5;
+  height: 100%;
+  gap: 32px;
 }
 
 @media (min-width: 1024px) {
-  .hero__content {
-    max-width: 750px;
-    padding-left: 64px;
-    padding-top: 160px;
-    padding-bottom: 90px; /* Enhanced bottom breathing room */
-    position: static; /* Make .hero the positioned offset parent for absolute items */
+  .hero__container {
+    grid-template-columns: 1.1fr 0.9fr;
+    padding: 0 64px;
+    gap: 60px;
   }
 }
 
 @media (min-width: 1440px) {
+  .hero__container {
+    padding: 0 100px;
+    gap: 80px;
+  }
+}
+
+/* Left Column Content */
+.hero__content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
   .hero__content {
-    max-width: 850px;
-    padding-left: 100px;
-    padding-top: 180px;
-    padding-bottom: 100px; /* Enhanced bottom breathing room */
+    text-align: left;
+    align-items: flex-start;
+    padding-right: 20px;
   }
 }
 
@@ -162,34 +147,34 @@
    TYPOGRAPHY
    ========================================================================== */
 
-/* Badge */
 .hero__badge-wrapper {
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .hero__badge {
   display: inline-block;
   font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.25em;
-  color: var(--color-accent);
+  letter-spacing: 0.2em;
+  color: var(--color-brand);
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 6px 16px;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   
-  /* Entry Animation */
   opacity: 0;
   transform: translateY(15px);
   animation: fadeUp 1s var(--easing-premium) forwards;
   animation-delay: 0.4s;
 }
 
-/* Typewriter Cursor */
 .typewriter-cursor {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--color-brand);
   display: inline-block;
   margin-left: 2px;
-  font-weight: 300;
   animation: typewriterCursorBlink 1s step-end infinite;
 }
 
@@ -199,37 +184,19 @@
 }
 
 @media (min-width: 768px) {
-  .hero__badge-wrapper {
-    margin-bottom: 28px;
-  }
-  
   .hero__badge {
-    font-size: clamp(1rem, 1.4vw, 1.35rem);
+    font-size: 0.85rem;
     letter-spacing: 0.15em;
   }
 }
 
-@media (min-width: 1024px) {
-  .hero__badge-wrapper {
-    position: absolute;
-    left: 50%;
-    top: 22%;
-    transform: translateX(-50%);
-    text-align: center;
-    width: max-content;
-    z-index: 10;
-    margin-bottom: 0;
-  }
-}
-
-/* Main Heading with line-by-line reveal & clamp limits */
 .hero__title {
-  font-family: var(--font-headings);
-  font-size: clamp(2rem, 7.5vw, 3.25rem); /* Scaled down for mobile safety */
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  color: var(--color-primary-text);
+  font-family: var(--font-editorial);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
   margin-bottom: 20px;
 }
 
@@ -253,32 +220,19 @@
   animation-delay: 0.75s;
 }
 
-@media (min-width: 768px) {
-  .hero__title {
-    font-size: clamp(3.5rem, 8vw, 6.5rem); /* Original large size for desktops */
-    margin-bottom: 24px;
-  }
-}
-
-/* Subheading */
 .hero__subheading {
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
-  font-weight: 300;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 400;
   line-height: 1.6;
-  color: var(--color-secondary-text);
+  color: rgba(255, 255, 255, 0.9);
   max-width: 580px;
   margin-bottom: 32px;
+  
   opacity: 0;
   transform: translateY(20px);
   animation: fadeUp 1.2s var(--easing-premium) forwards;
   animation-delay: 0.9s;
-}
-
-@media (min-width: 768px) {
-  .hero__subheading {
-    margin-bottom: 48px;
-  }
 }
 
 /* ==========================================================================
@@ -289,100 +243,195 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 320px; /* Safe width on mobile */
+  max-width: 320px;
   gap: 16px;
+  align-items: center;
+  
   opacity: 0;
   transform: translateY(20px);
   animation: fadeUp 1.2s var(--easing-premium) forwards;
   animation-delay: 1.05s;
-  align-items: center;
 }
 
 @media (min-width: 768px) {
   .hero__buttons {
     flex-direction: row;
     width: auto;
-    max-width: none;
-    justify-content: flex-start;
-    align-items: stretch;
+    max-content: none;
+    justify-content: center;
   }
 }
 
-/* Base button styles */
+@media (min-width: 1024px) {
+  .hero__buttons {
+    justify-content: flex-start;
+  }
+}
+
 .hero__btn {
   font-family: var(--font-body);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  padding: 16px 36px;
+  letter-spacing: 0.1em;
+  padding: 16px 32px;
   text-align: center;
   cursor: pointer;
   z-index: 10;
-  width: 100%; /* Stacks full width in max-width wrapper on mobile */
-  transition: transform 0.5s var(--easing-premium),
-              box-shadow 0.5s var(--easing-premium),
-              color 0.5s var(--easing-premium),
-              background-color 0.5s var(--easing-premium),
-              border-color 0.5s var(--easing-premium);
+  width: 100%;
+  border-radius: 4px;
+  transition: all var(--transition-normal);
+  border: 1px solid transparent;
 }
 
 @media (min-width: 768px) {
   .hero__btn {
-    width: auto; /* Restores desktop auto sizing */
-    padding: 18px 36px;
+    width: auto;
+    padding: 16px 36px;
   }
 }
 
-/* Primary Button (Solid White) */
+/* Primary Button (Livspace Red) */
 .hero__btn--primary {
-  background-color: var(--color-primary-text);
-  color: var(--color-bg-dark);
-  border: 1px solid var(--color-primary-text);
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+  border-color: var(--color-brand);
 }
 
 .hero__btn--primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
-  background-color: var(--color-hover);
-  border-color: var(--color-hover);
+  background-color: var(--color-brand-hover);
+  border-color: var(--color-brand-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(226, 40, 40, 0.35);
 }
 
-/* Secondary Button (Outline with slide-in fill) */
+/* Secondary Button (Outline White) */
 .hero__btn--secondary {
   background-color: transparent;
-  color: var(--color-primary-text);
-  border: 1px solid var(--color-primary-text);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Sliding Background fill effect */
-.hero__btn--secondary::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--color-primary-text);
-  z-index: -1;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--easing-premium);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.7);
 }
 
 .hero__btn--secondary:hover {
-  color: var(--color-bg-dark);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.05);
+  background-color: #FFFFFF;
+  color: var(--color-primary-text);
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
-.hero__btn--secondary:hover::before {
-  transform: scaleX(1);
+/* ==========================================================================
+   CONVERSION-FOCUSED QUICK CONSULTATION CARD (DESKTOP ONLY)
+   ========================================================================== */
+
+.hero__form-card {
+  display: none; /* Hidden on mobile/tablet */
 }
 
+@media (min-width: 1024px) {
+  .hero__form-card {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 8px;
+    padding: 36px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    max-width: 420px;
+    margin-left: auto;
+    
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.2s var(--easing-premium) forwards;
+    animation-delay: 1.1s;
+  }
 
+  .hero__form-title {
+    font-family: var(--font-body);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .hero__form-desc {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--color-secondary-text);
+    margin-bottom: 24px;
+  }
+
+  .hero-quick-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hero-quick-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hero-quick-form .form-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary-text);
+  }
+
+  .hero-quick-form .form-input,
+  .hero-quick-form .form-select {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    color: var(--color-primary-text);
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .hero-quick-form .form-input:focus,
+  .hero-quick-form .form-select:focus {
+    border-color: var(--color-brand);
+  }
+
+  .hero-quick-form .contact-submit-btn {
+    background-color: var(--color-brand);
+    color: #FFFFFF;
+    border: 1px solid var(--color-brand);
+    border-radius: 4px;
+    padding: 14px 28px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .hero-quick-form .contact-submit-btn:hover {
+    background-color: var(--color-brand-hover);
+    border-color: var(--color-brand-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(226, 40, 40, 0.2);
+  }
+
+  .hero-quick-form .form-status {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    margin-top: 10px;
+  }
+}
 
 /* ==========================================================================
    PAGINATION DOTS
@@ -390,21 +439,29 @@
 
 .hero__slider-dots-container {
   position: absolute;
-  bottom: 24px; /* Lowered on mobile to avoid overlap */
+  bottom: 32px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hero__slider-dots-container {
-    bottom: 50px;
+    left: 64px;
+    transform: none;
+    bottom: 40px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero__slider-dots-container {
+    left: 100px;
   }
 }
 
 .hero__slider-dots {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   align-items: center;
 }
 
@@ -412,19 +469,22 @@
   width: 8px;
   height: 8px;
   border-radius: 4px;
-  border: 1px solid var(--color-primary-text);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   background-color: transparent;
   cursor: pointer;
   padding: 0;
-  transition: width 0.5s var(--easing-premium), 
-              background-color 0.5s var(--easing-premium);
+  transition: width 0.4s var(--easing-premium), 
+              background-color 0.4s var(--easing-premium),
+              border-color 0.4s var(--easing-premium);
 }
 
 .hero__slider-dot:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.4);
+  border-color: #FFFFFF;
 }
 
 .hero__slider-dot--active {
-  width: 28px; /* Smooth pill shape expansion */
-  background-color: var(--color-primary-text);
+  width: 24px;
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
 }

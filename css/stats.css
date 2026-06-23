@@ -1,0 +1,157 @@
+/* ==========================================================================
+   STATISTICS / ACHIEVEMENT COUNTER SECTION (.stats-section)
+   ========================================================================== */
+
+.stats-section {
+  background-color: var(--color-brand);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 50px 0;
+  display: flex;
+  align-items: center;
+}
+
+.stats-wrapper {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 480px) {
+  .stats-wrapper {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .stats-wrapper {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stats-wrapper {
+    padding-inline: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .stats-wrapper {
+    padding-inline: 80px;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  width: 100%;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.stats-number-wrapper {
+  font-family: var(--font-headings);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.stats-number {
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+.stats-suffix {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: 0.85em;
+  margin-left: 2px;
+}
+
+.stats-label {
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1.1vw, 0.875rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+  max-width: 200px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* Laptop screens (992px to 1199px) */
+@media (max-width: 1199px) {
+  .stats-section {
+    padding: 45px 0;
+  }
+  .stats-grid {
+    gap: 20px;
+  }
+}
+
+/* Tablet screens (768px to 991px) */
+@media (max-width: 991px) {
+  .stats-section {
+    padding: 50px 0;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 24px;
+  }
+  
+  /* Centering the 5th item when layout is 2 columns */
+  .stats-item:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile screens (under 768px) */
+@media (max-width: 767px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 16px;
+  }
+  
+  .stats-item:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* Extra small mobile screens (under 480px) */
+@media (max-width: 480px) {
+  .stats-section {
+    padding: 60px 0;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .stats-item:last-child {
+    grid-column: span 1;
+  }
+  
+  .stats-number-wrapper {
+    font-size: 3rem;
+  }
+}

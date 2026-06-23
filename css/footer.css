@@ -1,45 +1,40 @@
 /* ==========================================================================
-   FOOTER SECTION (.site-footer)
+   FOOTER SECTION (.site-footer) - Premium Light Redesign
    ========================================================================== */
 
 .site-footer {
-  background-color: #111111;
-  color: #FFFFFF;
-  padding-top: clamp(40px, 4.5vw, 50px);
-  padding-bottom: clamp(20px, 2.5vw, 30px);
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  background-color: var(--color-bg-offset); /* Premium clean light grey background */
+  color: var(--color-primary-text);
+  padding: clamp(60px, 8vw, 80px) 0 clamp(30px, 4vw, 40px) 0;
+  border-top: 1px solid var(--color-border);
   width: 100%;
   overflow: hidden;
   position: relative;
-  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-family: var(--font-body);
 }
 
 .footer-container {
   width: 100%;
-  max-width: 1600px; /* Prevent over-stretching on TV screens */
+  max-width: 1400px;
   margin: 0 auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding: 0 24px;
 }
 
 @media (min-width: 768px) {
   .footer-container {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding: 0 48px;
   }
 }
 
 @media (min-width: 1024px) {
   .footer-container {
-    padding-left: 64px;
-    padding-right: 64px;
+    padding: 0 64px;
   }
 }
 
 @media (min-width: 1440px) {
   .footer-container {
-    padding-left: 100px;
-    padding-right: 100px;
+    padding: 0 100px;
   }
 }
 
@@ -49,23 +44,23 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr 1fr 1fr;
-  gap: 32px 24px; /* Reduced by 30-40% from 48px 32px */
-  margin-bottom: 24px; /* Reduced gap above divider */
+  grid-template-columns: 1.3fr 0.7fr 1fr 1fr;
+  gap: 40px 24px;
+  margin-bottom: 40px;
   width: 100%;
 }
 
 @media (max-width: 1024px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px 24px;
+    gap: 36px 24px;
   }
 }
 
 @media (max-width: 640px) {
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 32px;
   }
 }
 
@@ -79,13 +74,13 @@
 }
 
 .footer-col-title {
-  font-family: var(--font-body, 'Manrope', sans-serif);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #FFFFFF;
-  margin-bottom: 16px; /* Reduced gap */
+  letter-spacing: 0.1em;
+  color: var(--color-primary-text);
+  margin-bottom: 20px;
   position: relative;
 }
 
@@ -96,54 +91,54 @@
 }
 
 .footer-logo {
-  height: 38px; /* Slightly more compact logo */
+  height: 38px;
   width: auto;
 }
 
 .footer-brand-title {
-  font-family: var(--font-body, 'Manrope', sans-serif);
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #FFFFFF;
-  margin-top: 8px; /* Reduced gap */
-  margin-bottom: 8px; /* Reduced gap */
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  margin-top: 12px;
+  margin-bottom: 8px;
   letter-spacing: 0.01em;
 }
 
 .footer-brand-text {
-  font-family: var(--font-body, 'Manrope', sans-serif);
-  font-size: 0.84rem;
-  font-weight: 300;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.70);
-  margin-bottom: 12px; /* Reduced gap */
-  max-width: 300px;
+  color: var(--color-secondary-text);
+  margin-bottom: 16px;
+  max-width: 320px;
 }
 
 .footer-brand-divider {
-  width: 40px; /* Reduced */
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.10);
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-brand); /* Red brand divider */
 }
 
 /* Quick Links Column (Col 2) */
 .footer-link-list {
   display: flex;
   flex-direction: column;
-  gap: 10px; /* Reduced gap */
+  gap: 12px;
 }
 
 .footer-link {
-  font-family: var(--font-body, 'Manrope', sans-serif);
-  font-size: 0.84rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.70);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-secondary-text);
   text-decoration: none;
   position: relative;
   display: inline-block;
   padding: 1px 0;
   width: fit-content;
-  transition: color 0.3s var(--easing-premium, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: color 0.3s ease;
 }
 
 .footer-link::after {
@@ -152,15 +147,15 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 1px;
-  background-color: #FFFFFF;
+  height: 2px;
+  background-color: var(--color-brand);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.4s var(--easing-premium, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s ease;
 }
 
 .footer-link:hover {
-  color: #FFFFFF;
+  color: var(--color-brand);
 }
 
 .footer-link:hover::after {
@@ -172,12 +167,12 @@
 .footer-contact-list {
   display: flex;
   flex-direction: column;
-  gap: 13px; /* Compact vertical gap within 12px–16px */
+  gap: 16px;
 }
 
 .footer-contact-item {
   display: flex;
-  align-items: center; /* Perfect alignment of icon and value */
+  align-items: flex-start;
   gap: 12px;
 }
 
@@ -185,60 +180,65 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.85); /* Required opacity/color */
+  color: var(--color-brand); /* Crimson brand icon colors */
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .footer-contact-icon svg {
-  width: 17px; /* Size in 16px–18px range */
-  height: 17px;
+  width: 16px;
+  height: 16px;
   display: block;
 }
 
 .footer-contact-value,
 .footer-contact-address {
-  font-family: var(--font-body, 'Manrope', sans-serif);
-  font-size: 0.84rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.70);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-secondary-text);
   text-decoration: none;
   font-style: normal;
   line-height: 1.4;
-  transition: color 0.3s var(--easing-premium, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: color 0.3s ease;
 }
 
 a.footer-contact-value:hover {
-  color: #FFFFFF;
+  color: var(--color-brand);
 }
 
 /* Follow Us Column (Col 4) */
 .footer-social-links {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   align-items: center;
   flex-wrap: wrap;
 }
 
 .footer-social-link {
-  color: #FFFFFF;
-  opacity: 0.70;
+  color: var(--color-secondary-text);
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  transition: opacity 0.3s var(--easing-premium, cubic-bezier(0.22, 1, 0.36, 1)),
-              transform 0.3s var(--easing-premium, cubic-bezier(0.22, 1, 0.36, 1));
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transition: all var(--transition-normal);
 }
 
 .footer-social-link:hover {
-  opacity: 1;
-  transform: translateY(-4px);
+  color: #FFFFFF;
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(226, 40, 40, 0.2);
 }
 
 .footer-social-link svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   display: block;
 }
 
@@ -247,32 +247,32 @@ a.footer-contact-value:hover {
    ========================================================================== */
 
 .footer-bottom {
-  margin-top: 16px; /* Reduced gap */
+  margin-top: 24px;
   width: 100%;
 }
 
 .footer-bottom-divider {
   border: none;
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.10);
+  background-color: var(--color-border);
   margin-top: 0;
-  margin-bottom: 16px; /* Reduced gap */
+  margin-bottom: 24px;
   width: 100%;
 }
 
 .footer-copyright-row {
   display: flex;
-  justify-content: center; /* Centered copyright */
+  justify-content: center;
   align-items: center;
   width: 100%;
 }
 
 .footer-copyright {
-  font-family: var(--font-body, 'Manrope', sans-serif);
-  font-size: 0.78rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.50);
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-secondary-text);
+  letter-spacing: 0.01em;
   margin: 0;
   text-align: center;
 }
@@ -284,8 +284,8 @@ a.footer-contact-value:hover {
 .footer-reveal {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 1.2s var(--easing-premium, cubic-bezier(0.22, 1, 0.36, 1)),
-              transform 1.2s var(--easing-premium, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: opacity 1.2s var(--easing-premium),
+              transform 1.2s var(--easing-premium);
   will-change: opacity, transform;
 }
 

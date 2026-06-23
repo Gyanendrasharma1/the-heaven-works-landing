@@ -1,0 +1,180 @@
+/* ==========================================================================
+   PREMIUM CTA SECTION (.premium-cta-section)
+   ========================================================================== */
+
+.premium-cta-section {
+  background-color: var(--color-bg-light);
+  padding: 32px 0 40px 0; /* Snug top/bottom padding to sit cleanly before footer */
+  width: 100%;
+}
+
+.premium-cta-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 480px) {
+  .premium-cta-container {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .premium-cta-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .premium-cta-container {
+    padding-inline: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .premium-cta-container {
+    padding-inline: 80px;
+  }
+}
+
+/* Dark Card wrapper */
+.premium-cta-card {
+  background-color: #161616; /* Rich charcoal luxury black */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  padding: clamp(28px, 4vw, 40px) clamp(24px, 5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .premium-cta-card {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    min-height: 140px; /* Aligns to the 120px-180px height requirement */
+    gap: 40px;
+  }
+}
+
+/* Left Side: Content styling */
+.premium-cta-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+}
+
+@media (min-width: 1024px) {
+  .premium-cta-content {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.premium-cta-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-brand); /* Brand crimson */
+}
+
+.premium-cta-title {
+  font-family: var(--font-headings);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.premium-cta-description {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Right Side: Actions (Buttons) */
+.premium-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .premium-cta-actions {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .premium-cta-actions {
+    flex-shrink: 0;
+  }
+}
+
+/* Buttons style */
+.btn-primary-cta,
+.btn-secondary-cta {
+  font-family: var(--font-body);
+  font-size: 0.825rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 14px 28px;
+  border-radius: 4px;
+  text-align: center;
+  transition: all var(--transition-normal);
+  display: inline-block;
+  cursor: pointer;
+}
+
+.btn-primary-cta {
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+  border: 1px solid var(--color-brand);
+}
+
+.btn-primary-cta:hover {
+  background-color: var(--color-brand-hover);
+  border-color: var(--color-brand-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(226, 40, 40, 0.3);
+}
+
+.btn-secondary-cta {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary-cta:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Responsive adjustments for mobile button sizing */
+@media (max-width: 480px) {
+  .btn-primary-cta,
+  .btn-secondary-cta {
+    width: 100%;
+  }
+}

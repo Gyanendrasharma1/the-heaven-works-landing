@@ -1,0 +1,24 @@
+{
+  "name": "the-heaven-works-landing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gyanendrasharma1/the-heaven-works-landing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Gyanendrasharma1/the-heaven-works-landing/issues"
+  },
+  "homepage": "https://github.com/Gyanendrasharma1/the-heaven-works-landing#readme",
+  "dependencies": {
+    "sharp": "^0.35.2"
+  }
+}

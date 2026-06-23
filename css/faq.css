@@ -1,0 +1,220 @@
+/* ==========================================================================
+   FAQ SECTION (.faq-section)
+   ========================================================================== */
+
+.faq-section {
+  background-color: var(--color-bg-light);
+  color: var(--color-primary-text);
+  padding: clamp(40px, 5vw, 60px) 0;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 480px) {
+  .faq-container {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .faq-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .faq-container {
+    padding-inline: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .faq-container {
+    padding-inline: 80px;
+  }
+}
+
+/* ==========================================================================
+   SECTION HEADER
+   ========================================================================== */
+
+.faq-header {
+  max-width: 650px;
+  margin: 0 auto 32px auto; /* Keep layout compact */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-subtitle {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-brand);
+}
+
+.faq-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-primary-text);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.faq-description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-secondary-text);
+  margin: 0;
+}
+
+/* ==========================================================================
+   FAQ GRID LAYOUT
+   ========================================================================== */
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .faq-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+}
+
+.faq-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   ACCORDION ITEM DESIGN
+   ========================================================================== */
+
+.faq-item {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+}
+
+.faq-item:hover {
+  border-color: rgba(226, 40, 40, 0.15); /* Soft crimson border hover */
+}
+
+.faq-item.active {
+  border-color: var(--color-brand);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.03);
+}
+
+.faq-question-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  gap: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.faq-question-btn:focus-visible {
+  background-color: var(--color-brand-soft);
+}
+
+.faq-question-text {
+  font-family: var(--font-headings);
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.faq-item.active .faq-question-text {
+  color: var(--color-brand);
+}
+
+.faq-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--color-brand);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Dynamic slide height animation using modern CSS Grid fr height scaling */
+.faq-answer-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--easing-premium);
+}
+
+.faq-item.active .faq-answer-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-answer-inner {
+  padding: 0 20px 16px 20px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-secondary-text);
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+
+.faq-reveal {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1s var(--easing-premium),
+              transform 1s var(--easing-premium);
+  will-change: opacity, transform;
+}
+
+.faq-reveal.faq-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}

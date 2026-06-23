@@ -2,24 +2,24 @@
   <!-- Monogram Logo Mark (Left) -->
   <g transform="translate(10, 5)">
     <!-- Elegant Circle Frame -->
-    <circle cx="25" cy="25" r="22" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+    <circle cx="25" cy="25" r="22" stroke="#1A1A1A" stroke-width="1.5" opacity="0.8"/>
     <!-- Interlocking Monogram H & W -->
     <!-- Line for 'H' left stem -->
-    <line x1="18" y1="14" x2="18" y2="36" stroke="#D9D9D9" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="18" y1="14" x2="18" y2="36" stroke="#E22828" stroke-width="1.8" stroke-linecap="round"/>
     <!-- Line for 'H' right stem -->
-    <line x1="26" y1="14" x2="26" y2="36" stroke="#D9D9D9" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="26" y1="14" x2="26" y2="36" stroke="#E22828" stroke-width="1.8" stroke-linecap="round"/>
     <!-- Crossbar of 'H' -->
-    <line x1="18" y1="25" x2="26" y2="25" stroke="#D9D9D9" stroke-width="1.5"/>
+    <line x1="18" y1="25" x2="26" y2="25" stroke="#E22828" stroke-width="1.5"/>
     
     <!-- Diagonal lines for 'W' overlays -->
-    <path d="M15 32 L20 18 L25 32 L30 18 L35 32" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    <path d="M15 32 L20 18 L25 32 L30 18 L35 32" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
   </g>
   
   <!-- Typography / Brand Name (Right) -->
   <g transform="translate(70, 0)">
     <!-- Main text 'THE HEAVEN' -->
-    <text x="0" y="30" font-family="'Cormorant Garamond', 'Georgia', serif" font-size="20" font-weight="600" fill="#FFFFFF" letter-spacing="3" word-spacing="2">THE HEAVEN</text>
+    <text x="0" y="30" font-family="'Cormorant Garamond', 'Georgia', serif" font-size="20" font-weight="600" fill="#1A1A1A" letter-spacing="3" word-spacing="2">THE HEAVEN</text>
     <!-- Sub-text 'WORKS' -->
-    <text x="0" y="46" font-family="'Manrope', 'Helvetica', sans-serif" font-size="10" font-weight="500" fill="#D9D9D9" letter-spacing="8">WORKS</text>
+    <text x="0" y="46" font-family="'Manrope', 'Helvetica', sans-serif" font-size="10" font-weight="500" fill="#E22828" letter-spacing="8">WORKS</text>
   </g>
 </svg>

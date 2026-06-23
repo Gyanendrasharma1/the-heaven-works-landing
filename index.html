@@ -6,7 +6,7 @@
   
   <!-- SEO Meta Tags -->
   <title>Luxury Interior Designers | THE HEAVEN WORKS</title>
-  <meta name="description" content="Premium Interior Design & Architecture Studio Creating Timeless Luxury Spaces. Editorial-grade bespoke designs for villas, penthouses, and high-end commercial properties.">
+  <meta name="description" content="Premium Interior Design & Architecture Studio Creating Timeless Luxury Spaces. Editorial-grade bespoke designs for villas, penthouses, and modular interiors.">
   <meta name="keywords" content="Luxury Interior Design, Bespoke Architecture, Premium Home Decor, Villa Design, High-End Kitchens, Corporate Office Interiors, THE HEAVEN WORKS">
   <meta name="author" content="THE HEAVEN WORKS">
   <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
   <meta property="og:description" content="Premium Interior Design & Architecture Studio Creating Timeless Luxury Spaces.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://theheavenworks.com">
-  <meta property="og:image" content="images/living-room.jpg">
+  <meta property="og:image" content="images/living-room.webp">
   <meta property="og:site_name" content="THE HEAVEN WORKS">
   
   <!-- Favicon Support -->
@@ -25,41 +25,45 @@
   <!-- Google Fonts Link -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/stats.css">
   <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/process.css">
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/premium-cta.css">
+  <link rel="stylesheet" href="css/faq.css">
   
-  <!-- Schema.org JSON-LD structured data -->
+  <!-- Schema.org JSON-LD structured data (Aligned with actual Kanpur business location) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "THE HEAVEN WORKS",
-    "image": "images/living-room.jpg",
+    "image": "images/living-room.webp",
     "@id": "https://theheavenworks.com/#studio",
     "url": "https://theheavenworks.com",
-    "telephone": "+1-800-HEAVEN",
+    "telephone": "+919876543210",
     "priceRange": "$$$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Luxury Design District",
-      "addressLocality": "Metropolis",
-      "postalCode": "10001",
-      "addressCountry": "US"
+      "streetAddress": "Civil Lines",
+      "addressLocality": "Kanpur",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "208001",
+      "addressCountry": "IN"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 40.7128,
-      "longitude": -74.0060
+      "latitude": 26.4719,
+      "longitude": 80.3511
     },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
@@ -68,63 +72,140 @@
         "Tuesday",
         "Wednesday",
         "Thursday",
-        "Friday"
+        "Friday",
+        "Saturday"
       ],
-      "opens": "09:00",
-      "closes": "18:00"
+      "opens": "10:00",
+      "closes": "19:00"
     },
     "sameAs": [
       "https://www.instagram.com/theheavenworks",
       "https://www.facebook.com/theheavenworks",
-      "https://www.pinterest.com/theheavenworks"
+      "https://www.pinterest.com/theheavenworks",
+      "https://linkedin.com/company/theheavenworks",
+      "https://youtube.com/theheavenworks"
     ]
   }
   </script>
 </head>
 <body class="site-body">
 
-  <!-- Transparent Luxury Navbar -->
-  <nav class="navbar" id="main-navbar">
-    <div class="navbar__container">
-      <!-- SVG Logo -->
-      <a href="/" class="navbar__logo-link" aria-label="THE HEAVEN WORKS Home">
-        <img src="images/logo.svg" alt="THE HEAVEN WORKS Logo" class="navbar__logo">
-      </a>
-      
-      <!-- Desktop Navigation Menu -->
-      <ul class="navbar__menu" role="menubar" aria-label="Main Navigation">
-        <li class="navbar__item" role="none">
-          <a href="#projects" class="navbar__link" role="menuitem">Projects</a>
-        </li>
-        <li class="navbar__item" role="none">
-          <a href="#services" class="navbar__link" role="menuitem">Services</a>
-        </li>
-        <li class="navbar__item" role="none">
-          <a href="#process" class="navbar__link" role="menuitem">Process</a>
-        </li>
-        <li class="navbar__item" role="none">
-          <a href="#about" class="navbar__link" role="menuitem">About</a>
-        </li>
-        <li class="navbar__item" role="none">
-          <a href="#contact" class="navbar__link" role="menuitem">Contact</a>
-        </li>
-      </ul>
-      
-      <!-- Navbar CTA Button (Right) -->
-      <div class="navbar__actions">
-        <a href="#contact" class="navbar__cta-btn" aria-label="Book a private design consultation">
-          Book Consultation
-        </a>
-      </div>
-      
-      <!-- Mobile Burger Toggle Button -->
-      <button class="navbar__toggle" id="navbar-toggle-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Navigation Menu">
-        <span class="navbar__toggle-bar"></span>
-        <span class="navbar__toggle-bar"></span>
-        <span class="navbar__toggle-bar"></span>
-      </button>
+  <!-- Top Announcement Bar (Non-Sticky, Scrolls Away Naturally) -->
+  <div class="announcement-bar">
+    <div class="announcement-bar__content">
+      <span>Premium Interior Design Consultation Available Across India.</span>
+      <a href="#contact" class="announcement-bar__cta">Book Free Consultation →</a>
     </div>
-  </nav>
+  </div>
+
+  <!-- Sticky Header Container (Main Header & Secondary Navbar) -->
+  <header class="site-header">
+    <!-- Main Header -->
+    <nav class="navbar" id="main-navbar">
+      <div class="navbar__container">
+        <!-- Brand Logo (Dark Version) -->
+        <a href="/" class="navbar__logo-link" aria-label="THE HEAVEN WORKS Home">
+          <img src="images/logo.svg" alt="THE HEAVEN WORKS Logo" class="navbar__logo">
+        </a>
+        
+        <!-- Desktop Primary Navigation -->
+        <ul class="navbar__menu" role="menubar" aria-label="Main Navigation">
+          <li class="navbar__item" role="none">
+            <a href="#hero-section" class="navbar__link" role="menuitem">Home</a>
+          </li>
+          
+          <!-- Dropdown 1: Design Services -->
+          <li class="navbar__item navbar__item--has-dropdown" role="none">
+            <a href="#services" class="navbar__link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Design Services <span class="nav-chevron">▼</span>
+            </a>
+            <div class="navbar__dropdown--standard">
+              <ul role="menu">
+                <li role="none"><a href="#services" class="dropdown__link" role="menuitem">Space Planning</a></li>
+                <li role="none"><a href="#services" class="dropdown__link" role="menuitem">3D Visualization</a></li>
+                <li role="none"><a href="#services" class="dropdown__link" role="menuitem">Modular Furniture</a></li>
+                <li role="none"><a href="#services" class="dropdown__link" role="menuitem">False Ceiling & Lighting</a></li>
+                <li role="none"><a href="#services" class="dropdown__link" role="menuitem">Material Selection</a></li>
+                <li role="none"><a href="#services" class="dropdown__link" role="menuitem">Complete Turnkey Interiors</a></li>
+              </ul>
+            </div>
+          </li>
+          
+          <!-- Dropdown 2: Projects -->
+          <li class="navbar__item navbar__item--has-dropdown" role="none">
+            <a href="#projects" class="navbar__link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Projects <span class="nav-chevron">▼</span>
+            </a>
+            <div class="navbar__dropdown--standard">
+              <ul role="menu">
+                <li role="none"><a href="#projects" class="dropdown__link" role="menuitem">Residential Villas</a></li>
+                <li role="none"><a href="#projects" class="dropdown__link" role="menuitem">Luxury Bedrooms</a></li>
+                <li role="none"><a href="#projects" class="dropdown__link" role="menuitem">Modern Living Rooms</a></li>
+                <li role="none"><a href="#projects" class="dropdown__link" role="menuitem">Modular Kitchens</a></li>
+                <li role="none"><a href="#projects" class="dropdown__link" role="menuitem">Corporate Offices</a></li>
+              </ul>
+            </div>
+          </li>
+          
+          <li class="navbar__item" role="none">
+            <a href="#about" class="navbar__link" role="menuitem">About</a>
+          </li>
+          <li class="navbar__item" role="none">
+            <a href="#contact" class="navbar__link" role="menuitem">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Right Actions Area (Account, CTA, Hamburger) -->
+        <div class="navbar__right-actions">
+          <!-- Account / User Area -->
+          <div class="navbar__account-container">
+            <button class="navbar__account-btn" aria-label="User Account" aria-haspopup="true" aria-expanded="false">
+              <div class="navbar__account-avatar">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <span class="navbar__account-chevron">▼</span>
+            </button>
+            <div class="navbar__account-dropdown" aria-label="User Menu">
+              <ul role="menu">
+                <li role="none"><a href="#contact" class="account-dropdown__link" role="menuitem">Sign In</a></li>
+                <li role="none"><a href="#contact" class="account-dropdown__link" role="menuitem">Book Consultation</a></li>
+                <li role="none"><a href="#contact" class="account-dropdown__link" role="menuitem">Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- Primary CTA Button -->
+          <a href="#contact" class="navbar__cta-btn" aria-label="Book a private design consultation">
+            Book Consultation
+          </a>
+          
+          <!-- Mobile Burger Toggle Button -->
+          <button class="navbar__toggle" id="navbar-toggle-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Navigation Menu">
+            <span class="navbar__toggle-bar"></span>
+            <span class="navbar__toggle-bar"></span>
+            <span class="navbar__toggle-bar"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- Secondary Navigation Bar (Service Categories) -->
+    <div class="secondary-navbar">
+      <div class="secondary-navbar__container">
+        <ul class="secondary-navbar__menu">
+          <li><a href="#categories" class="secondary-navbar__link">Residential Interiors</a></li>
+          <li><a href="#categories" class="secondary-navbar__link">Luxury Bedrooms</a></li>
+          <li><a href="#categories" class="secondary-navbar__link">Living Spaces</a></li>
+          <li><a href="#categories" class="secondary-navbar__link">Modular Kitchens</a></li>
+          <li><a href="#categories" class="secondary-navbar__link">Commercial Interiors</a></li>
+          <li><a href="#process" class="secondary-navbar__link">Design Process</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
 
   <!-- Fullscreen Mobile Navigation Drawer -->
   <div class="navbar__drawer" id="mobile-drawer" aria-hidden="true">
@@ -149,20 +230,57 @@
       <!-- Drawer Content -->
       <div class="navbar__drawer-content">
         <ul class="navbar__drawer-menu" role="menu" aria-label="Mobile Navigation">
-          <li class="navbar__drawer-item" role="none">
-            <a href="#projects" class="navbar__drawer-link" role="menuitem" tabindex="-1">Projects</a>
+          <li class="drawer-item" role="none">
+            <a href="#hero-section" class="drawer-link" role="menuitem" tabindex="-1">Home</a>
           </li>
-          <li class="navbar__drawer-item" role="none">
-            <a href="#services" class="navbar__drawer-link" role="menuitem" tabindex="-1">Services</a>
+          
+          <!-- Accordion 1: Design Services -->
+          <li class="drawer-item" role="none">
+            <div class="drawer-link drawer-link--has-submenu" role="menuitem" tabindex="-1">
+              Design Services <span class="drawer-chevron">▼</span>
+            </div>
+            <div class="drawer-submenu">
+              <a href="#services" class="drawer-submenu-link" tabindex="-1">Space Planning</a>
+              <a href="#services" class="drawer-submenu-link" tabindex="-1">3D Visualization</a>
+              <a href="#services" class="drawer-submenu-link" tabindex="-1">Modular Furniture</a>
+              <a href="#services" class="drawer-submenu-link" tabindex="-1">False Ceiling & Lighting</a>
+              <a href="#services" class="drawer-submenu-link" tabindex="-1">Material Selection</a>
+              <a href="#services" class="drawer-submenu-link" tabindex="-1">Complete Turnkey Interiors</a>
+            </div>
           </li>
-          <li class="navbar__drawer-item" role="none">
-            <a href="#process" class="navbar__drawer-link" role="menuitem" tabindex="-1">Process</a>
+          
+          <!-- Accordion 2: Projects -->
+          <li class="drawer-item" role="none">
+            <div class="drawer-link drawer-link--has-submenu" role="menuitem" tabindex="-1">
+              Projects <span class="drawer-chevron">▼</span>
+            </div>
+            <div class="drawer-submenu">
+              <a href="#projects" class="drawer-submenu-link" tabindex="-1">Residential Villas</a>
+              <a href="#projects" class="drawer-submenu-link" tabindex="-1">Luxury Bedrooms</a>
+              <a href="#projects" class="drawer-submenu-link" tabindex="-1">Modern Living Rooms</a>
+              <a href="#projects" class="drawer-submenu-link" tabindex="-1">Modular Kitchens</a>
+              <a href="#projects" class="drawer-submenu-link" tabindex="-1">Corporate Offices</a>
+            </div>
           </li>
-          <li class="navbar__drawer-item" role="none">
-            <a href="#about" class="navbar__drawer-link" role="menuitem" tabindex="-1">About</a>
+          
+          <li class="drawer-item" role="none">
+            <a href="#process" class="drawer-link" role="menuitem" tabindex="-1">Process</a>
           </li>
-          <li class="navbar__drawer-item" role="none">
-            <a href="#contact" class="navbar__drawer-link" role="menuitem" tabindex="-1">Contact</a>
+          
+          <li class="drawer-item" role="none">
+            <a href="#about" class="drawer-link" role="menuitem" tabindex="-1">About</a>
+          </li>
+          
+          <!-- Accordion 3: Account -->
+          <li class="drawer-item" role="none">
+            <div class="drawer-link drawer-link--has-submenu" role="menuitem" tabindex="-1">
+              Account <span class="drawer-chevron">▼</span>
+            </div>
+            <div class="drawer-submenu">
+              <a href="#contact" class="drawer-submenu-link" tabindex="-1">Sign In</a>
+              <a href="#contact" class="drawer-submenu-link" tabindex="-1">Book Consultation</a>
+              <a href="#contact" class="drawer-submenu-link" tabindex="-1">Contact Us</a>
+            </div>
           </li>
         </ul>
         
@@ -178,90 +296,316 @@
   <header class="hero" id="hero-section">
     <!-- Slider Container -->
     <div class="hero__slider" aria-roledescription="carousel" aria-label="Luxury interior design showreel">
-      
-      <!-- Slide 1: Living Room -->
+      <!-- Slide 1 -->
       <div class="hero__slide hero__slide--active" role="group" aria-roledescription="slide" aria-label="1 of 5 - Modern Luxury Living Room" id="slide-0">
-        <img src="images/living-room.jpg" alt="Modern Luxury Living Room Interior Design with warm accent lighting and stone finishes" class="hero__slide-image" loading="eager">
+        <img src="images/living-room.webp" alt="Modern Luxury Living Room Interior Design with warm accent lighting and stone finishes" class="hero__slide-image" loading="eager">
       </div>
-      
-      <!-- Slide 2: Bedroom -->
+      <!-- Slide 2 -->
       <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="2 of 5 - Luxury Bedroom Interior" id="slide-1">
-        <img src="images/bedroom.jpg" alt="Luxury Master Bedroom Suite with bespoke wood and leather paneling" class="hero__slide-image" loading="lazy">
+        <img src="images/bedroom.webp" alt="Luxury Master Bedroom Suite with bespoke wood and leather paneling" class="hero__slide-image" loading="lazy">
       </div>
-      
-      <!-- Slide 3: Kitchen -->
+      <!-- Slide 3 -->
       <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="3 of 5 - Premium Modular Kitchen" id="slide-2">
-        <img src="images/kitchen.jpg" alt="Premium Minimalist Kitchen featuring Calacatta marble and integrated brass fixtures" class="hero__slide-image" loading="lazy">
+        <img src="images/kitchen.webp" alt="Premium Minimalist Kitchen featuring Calacatta marble and integrated brass fixtures" class="hero__slide-image" loading="lazy">
       </div>
-      
-      <!-- Slide 4: Office -->
+      <!-- Slide 4 -->
       <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="4 of 5 - Executive Office Interior" id="slide-3">
-        <img src="images/office.jpg" alt="Executive Workspace Design featuring premium walnut veneer desk and warm lighting" class="hero__slide-image" loading="lazy">
+        <img src="images/office.webp" alt="Executive Workspace Design featuring premium walnut veneer desk and warm lighting" class="hero__slide-image" loading="lazy">
       </div>
-      
-      <!-- Slide 5: Villa -->
+      <!-- Slide 5 -->
       <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="5 of 5 - Luxury Villa Interior" id="slide-4">
-        <img src="images/villa.jpg" alt="Luxury Architectural Villa Entrance Hall with natural travertine walls" class="hero__slide-image" loading="lazy">
+        <img src="images/villa.webp" alt="Luxury Architectural Villa Entrance Hall with natural travertine walls" class="hero__slide-image" loading="lazy">
       </div>
-      
     </div>
 
     <!-- Cinematic Vignette & Overlay Filters -->
     <div class="hero__overlay"></div>
-    <div class="hero__vignette"></div>
-
-    <!-- Hero Content Wrapper -->
-    <div class="hero__content">
-      <div class="hero__badge-wrapper">
-        <span class="hero__badge"><span id="typewriter-text">LUXURY INTERIOR DESIGN STUDIO</span><span class="typewriter-cursor">|</span></span>
+    
+    <div class="hero__container">
+      <!-- Hero Content Wrapper -->
+      <div class="hero__content">
+        <div class="hero__badge-wrapper">
+          <span class="hero__badge"><span id="typewriter-text">LUXURY INTERIOR DESIGN STUDIO</span><span class="typewriter-cursor">|</span></span>
+        </div>
+        
+        <h1 class="hero__title">
+          <span class="hero__title-line"><span class="hero__title-inner">Crafting Timeless</span></span>
+          <span class="hero__title-line"><span class="hero__title-inner">Luxury Interiors</span></span>
+        </h1>
+        
+        <p class="hero__subheading">
+          Transforming Homes, Villas & Commercial Spaces Into Elegant, Modern Experiences.
+        </p>
+        
+        <div class="hero__buttons">
+          <a href="#contact" class="hero__btn hero__btn--primary" aria-label="Start your design project today">
+            Start Your Project
+          </a>
+          <a href="#projects" class="hero__btn hero__btn--secondary" aria-label="View our luxury portfolio gallery">
+            View Portfolio
+          </a>
+        </div>
       </div>
-      
-      <h1 class="hero__title">
-        <span class="hero__title-line"><span class="hero__title-inner">Crafting Timeless</span></span>
-        <span class="hero__title-line"><span class="hero__title-inner">Luxury Interiors</span></span>
-      </h1>
-      
-      <p class="hero__subheading">
-        Transforming Homes, Villas & Commercial Spaces Into Elegant Experiences
-      </p>
-      
-      <div class="hero__buttons">
-        <a href="#contact" class="hero__btn hero__btn--primary" aria-label="Start your design project today">
-          Start Your Project
-        </a>
-        <a href="#projects" class="hero__btn hero__btn--secondary" aria-label="View our luxury portfolio gallery">
-          View Portfolio
-        </a>
+
+      <!-- Quick Consultation Form Card (Desktop) -->
+      <div class="hero__form-card">
+        <h3 class="hero__form-title">Meet a Designer</h3>
+        <p class="hero__form-desc">Book your free personal design consultation today.</p>
+        
+        <form id="hero-contact-form" class="hero-quick-form" novalidate>
+          <div class="form-group">
+            <label for="hero-name" class="form-label">Full Name</label>
+            <input type="text" id="hero-name" name="name" class="form-input" placeholder="Your name" required autocomplete="name">
+            <span class="form-error" id="error-hero-name" aria-live="polite"></span>
+          </div>
+          
+          <div class="form-group">
+            <label for="hero-phone" class="form-label">Phone Number</label>
+            <input type="tel" id="hero-phone" name="phone" class="form-input" placeholder="10-digit mobile number" required autocomplete="tel">
+            <span class="form-error" id="error-hero-phone" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="hero-project-type" class="form-label">Project Type</label>
+            <div class="select-wrapper">
+              <select id="hero-project-type" name="project_type" class="form-select" required>
+                <option value="" disabled selected hidden>Select space type</option>
+                <option value="Modular Kitchen">Modular Kitchen</option>
+                <option value="Modular Wardrobe">Modular Wardrobe</option>
+                <option value="Full Home Interiors">Full Home Interiors</option>
+                <option value="Living Room Interior">Living Room</option>
+                <option value="Commercial Space">Office/Commercial</option>
+              </select>
+            </div>
+            <span class="form-error" id="error-hero-project-type" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="contact-submit-btn">
+            <span class="btn-text">Book Consultation</span>
+          </button>
+          
+          <div class="form-status" id="hero-form-status-message" aria-live="polite"></div>
+        </form>
       </div>
     </div>
 
     <!-- Slider Pagination Dots -->
     <div class="hero__slider-dots-container">
       <div class="hero__slider-dots" role="tablist" aria-label="Select slide to view">
-        <button class="hero__slider-dot hero__slider-dot--active" role="tab" aria-selected="true" aria-controls="slide-0" aria-label="Go to Slide 1: Modern Luxury Living Room" tabindex="0"></button>
-        <button class="hero__slider-dot" role="tab" aria-selected="false" aria-controls="slide-1" aria-label="Go to Slide 2: Luxury Bedroom Interior" tabindex="-1"></button>
-        <button class="hero__slider-dot" role="tab" aria-selected="false" aria-controls="slide-2" aria-label="Go to Slide 3: Premium Modular Kitchen" tabindex="-1"></button>
-        <button class="hero__slider-dot" role="tab" aria-selected="false" aria-controls="slide-3" aria-label="Go to Slide 4: Executive Office Interior" tabindex="-1"></button>
-        <button class="hero__slider-dot" role="tab" aria-selected="false" aria-controls="slide-4" aria-label="Go to Slide 5: Luxury Villa Interior" tabindex="-1"></button>
+        <button class="hero__slider-dot hero__slider-dot--active" role="tab" aria-selected="true" aria-controls="slide-0" aria-label="Go to Slide 1" tabindex="0"></button>
+        <button class="hero__slider-dot" role="tab" aria-selected="false" aria-controls="slide-1" aria-label="Go to Slide 2" tabindex="-1"></button>
+        <button class="hero__slider-dot" role="tab" aria-selected="false" aria-controls="slide-2" aria-label="Go to Slide 3" tabindex="-1"></button>
+        <button class="hero__slider-dot" role="tab" aria-selected="false" aria-controls="slide-3" aria-label="Go to Slide 4" tabindex="-1"></button>
+        <button class="hero__slider-dot" role="tab" aria-selected="false" aria-controls="slide-4" aria-label="Go to Slide 5" tabindex="-1"></button>
       </div>
     </div>
-
-
 
     <!-- Bottom Fade Transition Blending Gradient -->
     <div class="hero__bottom-gradient"></div>
   </header>
 
+  <!-- Category Showcase Section -->
+  <section id="categories" class="categories-section">
+    <div class="categories-container">
+      <span class="section-subtitle">Categories</span>
+      <h2 class="section-title">Inspirations for Every Space</h2>
+      <p class="section-desc">
+        Explore luxury designs, modern layouts, and space-saving solutions tailored specifically to fit your lifestyle and home dimensions.
+      </p>
+      
+      <div class="categories-grid">
+        <!-- Card 1: Modular Kitchens -->
+        <a href="#projects" class="category-card">
+          <div class="category-card__img-wrapper">
+            <img src="images/project-kitchen.webp" alt="Modular Kitchen Design" class="category-card__img" loading="lazy">
+          </div>
+          <div class="category-card__overlay">
+            <h3 class="category-card__title">Modular Kitchens</h3>
+            <span class="category-card__link">View Layouts →</span>
+          </div>
+        </a>
+        
+        <!-- Card 2: Luxury Bedrooms -->
+        <a href="#projects" class="category-card">
+          <div class="category-card__img-wrapper">
+            <img src="images/project-bedroom.webp" alt="Luxury Master Bedrooms" class="category-card__img" loading="lazy">
+          </div>
+          <div class="category-card__overlay">
+            <h3 class="category-card__title">Luxury Bedrooms</h3>
+            <span class="category-card__link">View Layouts →</span>
+          </div>
+        </a>
+        
+        <!-- Card 3: Living Rooms -->
+        <a href="#projects" class="category-card">
+          <div class="category-card__img-wrapper">
+            <img src="images/project-living-room.webp" alt="Editorial Living Rooms" class="category-card__img" loading="lazy">
+          </div>
+          <div class="category-card__overlay">
+            <h3 class="category-card__title">Living Rooms</h3>
+            <span class="category-card__link">View Layouts →</span>
+          </div>
+        </a>
+        
+        <!-- Card 4: Executive Offices -->
+        <a href="#projects" class="category-card">
+          <div class="category-card__img-wrapper">
+            <img src="images/project-office.webp" alt="Bespoke Executive Workspaces" class="category-card__img" loading="lazy">
+          </div>
+          <div class="category-card__overlay">
+            <h3 class="category-card__title">Creative Offices</h3>
+            <span class="category-card__link">View Layouts →</span>
+          </div>
+        </a>
+        
+        <!-- Card 5: Elegant Dining -->
+        <a href="#projects" class="category-card">
+          <div class="category-card__img-wrapper">
+            <img src="images/project-dining.webp" alt="Luxury Dining Spaces" class="category-card__img" loading="lazy">
+          </div>
+          <div class="category-card__overlay">
+            <h3 class="category-card__title">Dining Rooms</h3>
+            <span class="category-card__link">View Layouts →</span>
+          </div>
+        </a>
+        
+        <!-- Card 6: Traversing Villas -->
+        <a href="#projects" class="category-card">
+          <div class="category-card__img-wrapper">
+            <img src="images/project-villa.webp" alt="Bespoke Traversing Villa Interiors" class="category-card__img" loading="lazy">
+          </div>
+          <div class="category-card__overlay">
+            <h3 class="category-card__title">Luxury Villas</h3>
+            <span class="category-card__link">View Layouts →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Solutions (Services) Section -->
+  <section id="services" class="services-section">
+    <div class="services-container">
+      <div class="services-header">
+        <span class="services-subtitle">Solutions</span>
+        <h2 class="services-title">Designing Spaces With Purpose</h2>
+        <p class="services-description">
+          From concept planning to final execution, we create interiors that balance aesthetics, functionality, and timeless design.
+        </p>
+      </div>
+      
+      <div class="services-grid">
+        <!-- Card 1: Space Planning (Large Landscape) -->
+        <a href="#contact" class="services-card">
+          <div class="services-card__img-wrapper">
+            <img src="images/service-space-planning.webp" alt="Space Planning Architectural Layout" class="services-card__img" loading="lazy">
+          </div>
+          <div class="services-card__overlay"></div>
+          <div class="services-card__content">
+            <span class="services-card__subtitle">01 / Spatial Flow</span>
+            <h3 class="services-card__title">Space Planning</h3>
+            <p class="services-card__desc">
+              We maximize efficiency and flow, organizing spatial layouts to optimize human movement, comfort, and functional harmony within your architecture.
+            </p>
+            <span class="services-card__cta">Explore Design →</span>
+          </div>
+        </a>
+
+        <!-- Card 2: 3D Design & Visualization (Large Portrait) -->
+        <a href="#contact" class="services-card">
+          <div class="services-card__img-wrapper">
+            <img src="images/service-3d-design.webp" alt="3D Design & Visualization rendering" class="services-card__img" loading="lazy">
+          </div>
+          <div class="services-card__overlay"></div>
+          <div class="services-card__content">
+            <span class="services-card__subtitle">02 / Photorealistic Renderings</span>
+            <h3 class="services-card__title">3D Design & Visualization</h3>
+            <p class="services-card__desc">
+              Immerse yourself in photo-realistic renderings before construction begins. We bring color palettes, material textures, and light patterns to life in realistic detail.
+            </p>
+            <span class="services-card__cta">Explore Design →</span>
+          </div>
+        </a>
+
+        <!-- Card 3: Modular Furniture Design (Medium/Square) -->
+        <a href="#contact" class="services-card">
+          <div class="services-card__img-wrapper">
+            <img src="images/service-modular-furniture.webp" alt="Bespoke Modular Furniture wardrobe" class="services-card__img" loading="lazy">
+          </div>
+          <div class="services-card__overlay"></div>
+          <div class="services-card__content">
+            <span class="services-card__subtitle">03 / Custom Storage</span>
+            <h3 class="services-card__title">Modular Furniture Design</h3>
+            <p class="services-card__desc">
+              Tailored, custom storage and wardrobe systems engineered for clean lines, sleek fittings, and optimal capacity to blend seamlessly into architectural boundaries.
+            </p>
+            <span class="services-card__cta">Explore Design →</span>
+          </div>
+        </a>
+
+        <!-- Card 4: False Ceiling & Lighting (Medium/Square) -->
+        <a href="#contact" class="services-card">
+          <div class="services-card__img-wrapper">
+            <img src="images/service-lighting.webp" alt="False Ceiling & Lighting Design concept" class="services-card__img" loading="lazy">
+          </div>
+          <div class="services-card__overlay"></div>
+          <div class="services-card__content">
+            <span class="services-card__subtitle">04 / Ambient Illumination</span>
+            <h3 class="services-card__title">False Ceiling & Lighting</h3>
+            <p class="services-card__desc">
+              Transform ambiance with precise illumination. We design integrated, layered lighting systems and bespoke false ceilings to elevate mood and highlight materials.
+            </p>
+            <span class="services-card__cta">Explore Design →</span>
+          </div>
+        </a>
+
+        <!-- Card 5: Material Selection (Medium/Square) -->
+        <a href="#contact" class="services-card">
+          <div class="services-card__img-wrapper">
+            <img src="images/service-materials.webp" alt="Luxury Material Selection flatlay mood board" class="services-card__img" loading="lazy">
+          </div>
+          <div class="services-card__overlay"></div>
+          <div class="services-card__content">
+            <span class="services-card__subtitle">05 / Tactile Finishes</span>
+            <h3 class="services-card__title">Material Selection</h3>
+            <p class="services-card__desc">
+              Curating tactile selections of marble, natural travertine, fine oak, and luxury brass finishes to guarantee texture cohesion and high-end sensory elegance.
+            </p>
+            <span class="services-card__cta">Explore Design →</span>
+          </div>
+        </a>
+
+        <!-- Card 6: Complete Interior Design (Large Landscape) -->
+        <a href="#contact" class="services-card">
+          <div class="services-card__img-wrapper">
+            <img src="images/service-complete-design.webp" alt="Complete Turnkey Interior Design villa space" class="services-card__img" loading="lazy">
+          </div>
+          <div class="services-card__overlay"></div>
+          <div class="services-card__content">
+            <span class="services-card__subtitle">06 / Turnkey Solutions</span>
+            <h3 class="services-card__title">Complete Interior Design</h3>
+            <p class="services-card__desc">
+              Turnkey architectural interior solutions from schematic drawings to furniture installation, detailing luxury custom-crafted spaces with absolute precision.
+            </p>
+            <span class="services-card__cta">Explore Design →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Featured Projects Section -->
   <section id="projects" class="projects-section">
-    <div class="projects-container">
+    <div class="projects-wrapper">
+      <div class="projects-container">
       <div class="projects-header">
         <span class="projects-subtitle">Selected Works</span>
         <h2 class="projects-title">Featured Projects</h2>
         <p class="projects-description">
-          A curated selection of residential, commercial, and bespoke interior design projects crafted with precision and timeless aesthetics.
+          A curated selection of residential, commercial, and modular interior design projects crafted with precision and timeless aesthetics.
         </p>
       </div>
+      <a href="#contact" class="projects-view-all">View All Portfolio →</a>
     </div>
     
     <div class="projects-marquee-container">
@@ -270,7 +614,7 @@
           <!-- Project 1: Luxury Living Room -->
           <div class="project-card">
             <div class="project-image-wrapper">
-              <img src="images/project-living-room.png" alt="Luxury Living Room Interior Design" class="project-image" loading="lazy">
+              <img src="images/project-living-room.webp" alt="Luxury Living Room Interior Design" class="project-image" loading="lazy">
               <div class="project-overlay">
                 <div class="project-info">
                   <span class="project-category">Residential Interior</span>
@@ -282,7 +626,7 @@
           <!-- Project 2: Modern Bedroom -->
           <div class="project-card">
             <div class="project-image-wrapper">
-              <img src="images/project-bedroom.png" alt="Modern Bedroom Interior Design" class="project-image" loading="lazy">
+              <img src="images/project-bedroom.webp" alt="Modern Bedroom Interior Design" class="project-image" loading="lazy">
               <div class="project-overlay">
                 <div class="project-info">
                   <span class="project-category">Residential Interior</span>
@@ -294,7 +638,7 @@
           <!-- Project 3: Premium Office -->
           <div class="project-card">
             <div class="project-image-wrapper">
-              <img src="images/project-office.png" alt="Premium Office Interior Design" class="project-image" loading="lazy">
+              <img src="images/project-office.webp" alt="Premium Office Interior Design" class="project-image" loading="lazy">
               <div class="project-overlay">
                 <div class="project-info">
                   <span class="project-category">Commercial Design</span>
@@ -306,7 +650,7 @@
           <!-- Project 4: Minimal Kitchen -->
           <div class="project-card">
             <div class="project-image-wrapper">
-              <img src="images/project-kitchen.png" alt="Minimalist Luxury Kitchen Design" class="project-image" loading="lazy">
+              <img src="images/project-kitchen.webp" alt="Minimalist Luxury Kitchen Design" class="project-image" loading="lazy">
               <div class="project-overlay">
                 <div class="project-info">
                   <span class="project-category">Minimal Kitchen</span>
@@ -318,7 +662,7 @@
           <!-- Project 5: Luxury Villa -->
           <div class="project-card">
             <div class="project-image-wrapper">
-              <img src="images/project-villa.png" alt="Luxury Villa Architecture Design" class="project-image" loading="lazy">
+              <img src="images/project-villa.webp" alt="Luxury Villa Architecture Design" class="project-image" loading="lazy">
               <div class="project-overlay">
                 <div class="project-info">
                   <span class="project-category">Residential Architecture</span>
@@ -330,7 +674,7 @@
           <!-- Project 6: Dining Interior -->
           <div class="project-card">
             <div class="project-image-wrapper">
-              <img src="images/project-dining.png" alt="Luxury Dining Room Interior Design" class="project-image" loading="lazy">
+              <img src="images/project-dining.webp" alt="Luxury Dining Room Interior Design" class="project-image" loading="lazy">
               <div class="project-overlay">
                 <div class="project-info">
                   <span class="project-category">Dining Interior</span>
@@ -342,7 +686,7 @@
           <!-- Project 7: Architectural Staircase -->
           <div class="project-card">
             <div class="project-image-wrapper">
-              <img src="images/project-staircase.png" alt="Architectural Staircase Design" class="project-image" loading="lazy">
+              <img src="images/project-staircase.webp" alt="Architectural Staircase Design" class="project-image" loading="lazy">
               <div class="project-overlay">
                 <div class="project-info">
                   <span class="project-category">Architectural Staircase</span>
@@ -354,7 +698,7 @@
           <!-- Project 8: Master Suite -->
           <div class="project-card">
             <div class="project-image-wrapper">
-              <img src="images/project-master-suite.png" alt="Luxury Master Suite Interior Design" class="project-image" loading="lazy">
+              <img src="images/project-master-suite.webp" alt="Luxury Master Suite Interior Design" class="project-image" loading="lazy">
               <div class="project-overlay">
                 <div class="project-info">
                   <span class="project-category">Master Suite</span>
@@ -366,160 +710,52 @@
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Services Section -->
-  <section id="services" class="services-section">
-    <div class="services-container">
-      <div class="services-header">
-        <span class="services-subtitle">Services</span>
-        <h2 class="services-title">Designing Spaces With Purpose</h2>
-        <p class="services-description">
-          From concept planning to final execution, we create interiors that balance aesthetics, functionality, and timeless design.
-        </p>
-      </div>
-      
-      <div class="services-showcase">
-        <!-- Left side: Services List (Accordion on Mobile/Tablet, List on Desktop) -->
-        <div class="services-list" role="tablist" aria-label="Interior Design Services">
-          <!-- Service Item 1 -->
-          <div class="service-item active" data-index="0" role="tab" aria-selected="true" aria-expanded="true" tabindex="0">
-            <div class="service-item-header">
-              <span class="service-num">01</span>
-              <h3 class="service-name">Space Planning</h3>
-              <span class="service-arrow" aria-hidden="true"></span>
-            </div>
-            <div class="service-item-content" role="tabpanel">
-              <p class="service-text">
-                We maximize efficiency and flow, organizing spatial layouts to optimize human movement, comfort, and functional harmony within your architecture.
-              </p>
-              <div class="service-mobile-media">
-                <img src="images/service-space-planning.png" alt="Space Planning Architectural Layout" class="service-mobile-img" loading="lazy">
-              </div>
-            </div>
+  <!-- Statistics Section -->
+  <section id="stats" class="stats-section">
+    <div class="stats-wrapper">
+      <div class="stats-grid">
+        <!-- Stat 1 -->
+        <div class="stats-item">
+          <div class="stats-number-wrapper">
+            <span class="stats-number" data-target="500">500</span>
+            <span class="stats-suffix">+</span>
           </div>
-          
-          <!-- Service Item 2 -->
-          <div class="service-item" data-index="1" role="tab" aria-selected="false" aria-expanded="false" tabindex="-1">
-            <div class="service-item-header">
-              <span class="service-num">02</span>
-              <h3 class="service-name">3D Design & Visualization</h3>
-              <span class="service-arrow" aria-hidden="true"></span>
-            </div>
-            <div class="service-item-content" role="tabpanel">
-              <p class="service-text">
-                Immerse yourself in photo-realistic renderings before construction begins. We bring color palettes, material textures, and light patterns to life in realistic detail.
-              </p>
-              <div class="service-mobile-media">
-                <img src="images/service-3d-design.png" alt="3D Design & Visualization rendering" class="service-mobile-img" loading="lazy">
-              </div>
-            </div>
-          </div>
-          
-          <!-- Service Item 3 -->
-          <div class="service-item" data-index="2" role="tab" aria-selected="false" aria-expanded="false" tabindex="-1">
-            <div class="service-item-header">
-              <span class="service-num">03</span>
-              <h3 class="service-name">Modular Furniture Design</h3>
-              <span class="service-arrow" aria-hidden="true"></span>
-            </div>
-            <div class="service-item-content" role="tabpanel">
-              <p class="service-text">
-                Tailored, custom storage and wardrobe systems engineered for clean lines, sleek fittings, and optimal capacity to blend seamlessly into architectural boundaries.
-              </p>
-              <div class="service-mobile-media">
-                <img src="images/service-modular-furniture.png" alt="Bespoke Modular Furniture wardrobe" class="service-mobile-img" loading="lazy">
-              </div>
-            </div>
-          </div>
-          
-          <!-- Service Item 4 -->
-          <div class="service-item" data-index="3" role="tab" aria-selected="false" aria-expanded="false" tabindex="-1">
-            <div class="service-item-header">
-              <span class="service-num">04</span>
-              <h3 class="service-name">False Ceiling & Lighting</h3>
-              <span class="service-arrow" aria-hidden="true"></span>
-            </div>
-            <div class="service-item-content" role="tabpanel">
-              <p class="service-text">
-                Transform ambiance with precise illumination. We design integrated, layered lighting systems and bespoke false ceilings to elevate mood and highlight materials.
-              </p>
-              <div class="service-mobile-media">
-                <img src="images/service-lighting.png" alt="False Ceiling & Lighting Design concept" class="service-mobile-img" loading="lazy">
-              </div>
-            </div>
-          </div>
-          
-          <!-- Service Item 5 -->
-          <div class="service-item" data-index="4" role="tab" aria-selected="false" aria-expanded="false" tabindex="-1">
-            <div class="service-item-header">
-              <span class="service-num">05</span>
-              <h3 class="service-name">Material Selection</h3>
-              <span class="service-arrow" aria-hidden="true"></span>
-            </div>
-            <div class="service-item-content" role="tabpanel">
-              <p class="service-text">
-                Curating tactile selections of marble, natural travertine, fine oak, and luxury brass finishes to guarantee texture cohesion and high-end sensory elegance.
-              </p>
-              <div class="service-mobile-media">
-                <img src="images/service-materials.png" alt="Luxury Material Selection flatlay mood board" class="service-mobile-img" loading="lazy">
-              </div>
-            </div>
-          </div>
-          
-          <!-- Service Item 6 -->
-          <div class="service-item" data-index="5" role="tab" aria-selected="false" aria-expanded="false" tabindex="-1">
-            <div class="service-item-header">
-              <span class="service-num">06</span>
-              <h3 class="service-name">Complete Interior Design</h3>
-              <span class="service-arrow" aria-hidden="true"></span>
-            </div>
-            <div class="service-item-content" role="tabpanel">
-              <p class="service-text">
-                Turnkey architectural interior solutions from schematic drawings to furniture installation, detailing luxury custom-crafted spaces with absolute precision.
-              </p>
-              <div class="service-mobile-media">
-                <img src="images/service-complete-design.jpg" alt="Complete Turnkey Interior Design villa space" class="service-mobile-img" loading="lazy">
-              </div>
-            </div>
-          </div>
+          <span class="stats-label">Projects Completed</span>
         </div>
-        
-        <!-- Right side: Visual Panel (fades/transitions on Desktop only) -->
-        <div class="services-visuals-panel" aria-hidden="true">
-          <!-- Images Container -->
-          <div class="services-images-container">
-            <div class="services-image-frame">
-              <img src="images/service-space-planning.png" alt="Space Planning Architectural Layout" class="service-visual-img active" data-index="0">
-              <img src="images/service-3d-design.png" alt="3D Design & Visualization rendering" class="service-visual-img" data-index="1">
-              <img src="images/service-modular-furniture.png" alt="Bespoke Modular Furniture wardrobe" class="service-visual-img" data-index="2">
-              <img src="images/service-lighting.png" alt="False Ceiling & Lighting Design concept" class="service-visual-img" data-index="3">
-              <img src="images/service-materials.png" alt="Luxury Material Selection flatlay mood board" class="service-visual-img" data-index="4">
-              <img src="images/service-complete-design.jpg" alt="Complete Turnkey Interior Design villa space" class="service-visual-img" data-index="5">
-            </div>
+        <!-- Stat 2 -->
+        <div class="stats-item">
+          <div class="stats-number-wrapper">
+            <span class="stats-number" data-target="10">10</span>
+            <span class="stats-suffix">+</span>
           </div>
-          
-          <!-- Descriptions Container -->
-          <div class="services-descriptions-container">
-            <div class="service-desc-item active" data-index="0">
-              <p>We maximize efficiency and flow, organizing spatial layouts to optimize human movement, comfort, and functional harmony within your architecture.</p>
-            </div>
-            <div class="service-desc-item" data-index="1">
-              <p>Immerse yourself in photo-realistic renderings before construction begins. We bring color palettes, material textures, and light patterns to life in realistic detail.</p>
-            </div>
-            <div class="service-desc-item" data-index="2">
-              <p>Tailored, custom storage and wardrobe systems engineered for clean lines, sleek fittings, and optimal capacity to blend seamlessly into architectural boundaries.</p>
-            </div>
-            <div class="service-desc-item" data-index="3">
-              <p>Transform ambiance with precise illumination. We design integrated, layered lighting systems and bespoke false ceilings to elevate mood and highlight materials.</p>
-            </div>
-            <div class="service-desc-item" data-index="4">
-              <p>Curating tactile selections of marble, natural travertine, fine oak, and luxury brass finishes to guarantee texture cohesion and high-end sensory elegance.</p>
-            </div>
-            <div class="service-desc-item" data-index="5">
-              <p>Turnkey architectural interior solutions from schematic drawings to furniture installation, detailing luxury custom-crafted spaces with absolute precision.</p>
-            </div>
+          <span class="stats-label">Years Experience</span>
+        </div>
+        <!-- Stat 3 -->
+        <div class="stats-item">
+          <div class="stats-number-wrapper">
+            <span class="stats-number" data-target="150">150</span>
+            <span class="stats-suffix">+</span>
           </div>
+          <span class="stats-label">Happy Clients</span>
+        </div>
+        <!-- Stat 4 -->
+        <div class="stats-item">
+          <div class="stats-number-wrapper">
+            <span class="stats-number" data-target="98">98</span>
+            <span class="stats-suffix">%</span>
+          </div>
+          <span class="stats-label">Client Satisfaction</span>
+        </div>
+        <!-- Stat 5 -->
+        <div class="stats-item">
+          <div class="stats-number-wrapper">
+            <span class="stats-number" data-target="25">25</span>
+            <span class="stats-suffix">+</span>
+          </div>
+          <span class="stats-label">Design Specialists</span>
         </div>
       </div>
     </div>
@@ -540,12 +776,12 @@
         <!-- Left Column: Sticky Visual Panel (Desktop only) -->
         <div class="process-sticky-panel" aria-hidden="true">
           <div class="process-image-frame">
-            <img src="images/office.jpg" alt="Discovery & Consultation" class="process-desktop-img active" data-index="0">
-            <img src="images/service-space-planning.png" alt="Space Planning" class="process-desktop-img" data-index="1">
-            <img src="images/service-3d-design.png" alt="Concept & 3D Visualization" class="process-desktop-img" data-index="2">
-            <img src="images/service-materials.png" alt="Material Selection" class="process-desktop-img" data-index="3">
-            <img src="images/service-lighting.png" alt="Execution & Supervision" class="process-desktop-img" data-index="4">
-            <img src="images/service-complete-design.jpg" alt="Final Styling & Handover" class="process-desktop-img" data-index="5">
+            <img src="images/office.webp" alt="Discovery & Consultation" class="process-desktop-img active" data-index="0">
+            <img src="images/service-space-planning.webp" alt="Space Planning" class="process-desktop-img" data-index="1">
+            <img src="images/service-3d-design.webp" alt="Concept & 3D Visualization" class="process-desktop-img" data-index="2">
+            <img src="images/service-materials.webp" alt="Material Selection" class="process-desktop-img" data-index="3">
+            <img src="images/service-lighting.webp" alt="Execution & Supervision" class="process-desktop-img" data-index="4">
+            <img src="images/service-complete-design.webp" alt="Final Styling & Handover" class="process-desktop-img" data-index="5">
           </div>
         </div>
 
@@ -560,7 +796,7 @@
                 Understanding lifestyle, requirements, preferences, and project goals.
               </p>
               <div class="process-step-mobile-media">
-                <img src="images/office.jpg" alt="Discovery & Consultation" class="process-mobile-img" loading="lazy">
+                <img src="images/office.webp" alt="Discovery & Consultation" class="process-mobile-img" loading="lazy">
               </div>
             </div>
           </div>
@@ -574,7 +810,7 @@
                 Creating efficient layouts, circulation paths, and functional zoning.
               </p>
               <div class="process-step-mobile-media">
-                <img src="images/service-space-planning.png" alt="Space Planning" class="process-mobile-img" loading="lazy">
+                <img src="images/service-space-planning.webp" alt="Space Planning" class="process-mobile-img" loading="lazy">
               </div>
             </div>
           </div>
@@ -588,7 +824,7 @@
                 Presenting moodboards, materials, and realistic visual concepts.
               </p>
               <div class="process-step-mobile-media">
-                <img src="images/service-3d-design.png" alt="Concept & 3D Visualization" class="process-mobile-img" loading="lazy">
+                <img src="images/service-3d-design.webp" alt="Concept & 3D Visualization" class="process-mobile-img" loading="lazy">
               </div>
             </div>
           </div>
@@ -602,7 +838,7 @@
                 Selecting finishes, textures, lighting, furniture, and color palettes.
               </p>
               <div class="process-step-mobile-media">
-                <img src="images/service-materials.png" alt="Material Selection" class="process-mobile-img" loading="lazy">
+                <img src="images/service-materials.webp" alt="Material Selection" class="process-mobile-img" loading="lazy">
               </div>
             </div>
           </div>
@@ -616,7 +852,7 @@
                 Managing implementation, quality control, and project coordination.
               </p>
               <div class="process-step-mobile-media">
-                <img src="images/service-lighting.png" alt="Execution & Supervision" class="process-mobile-img" loading="lazy">
+                <img src="images/service-lighting.webp" alt="Execution & Supervision" class="process-mobile-img" loading="lazy">
               </div>
             </div>
           </div>
@@ -630,9 +866,139 @@
                 Delivering a refined and fully completed interior experience.
               </p>
               <div class="process-step-mobile-media">
-                <img src="images/service-complete-design.jpg" alt="Final Styling & Handover" class="process-mobile-img" loading="lazy">
+                <img src="images/service-complete-design.webp" alt="Final Styling & Handover" class="process-mobile-img" loading="lazy">
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section id="why-choose-us" class="why-choose-us-section">
+    <div class="why-container">
+      <span class="section-subtitle">Why Us</span>
+      <h2 class="section-title">The Heaven Works Standards</h2>
+      <p class="section-desc">
+        Bringing industry-defining quality and execution benchmarks directly to your space consultation.
+      </p>
+      
+      <div class="why-grid">
+        <!-- Card 1: Warranty -->
+        <div class="why-card">
+          <div class="why-card__icon-wrapper">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="why-card__title">10-Year Warranty</h3>
+          <p class="why-card__desc">High-grade modular cabinets built with moisture-resistant materials for lasting durability.</p>
+        </div>
+        
+        <!-- Card 2: Quality Checks -->
+        <div class="why-card">
+          <div class="why-card__icon-wrapper">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 11 12 14 22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h3 class="why-card__title">146 Quality Checks</h3>
+          <p class="why-card__desc">Rigorous precision testing conducted at every stage of modular design and assembly.</p>
+        </div>
+        
+        <!-- Card 3: Price Match -->
+        <div class="why-card">
+          <div class="why-card__icon-wrapper">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3 class="why-card__title">Price Match</h3>
+          <p class="why-card__desc">Bespoke factory-direct pricing with no hidden charges, aligned to your design budget.</p>
+        </div>
+        
+        <!-- Card 4: Bespoke Layouts -->
+        <div class="why-card">
+          <div class="why-card__icon-wrapper">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <h3 class="why-card__title">Bespoke Layouts</h3>
+          <p class="why-card__desc">Highly personalized Spatial design solutions built entirely to optimize space flow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials-section">
+    <div class="testimonials-container">
+      <div class="testimonials-header">
+        <span class="section-subtitle">Testimonials</span>
+        <h2 class="section-title">Client Stories</h2>
+        <p class="section-desc">
+          Hear what our clients say about their experience collaborating with our design and execution teams.
+        </p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <!-- Review 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="testimonial-card__text">
+            "The modular wardrobe and kitchen design transformed our Civil Lines apartment completely. The spacing guidelines they proposed gave us double the storage capacity compared to normal layout designs."
+          </p>
+          <div class="testimonial-card__author">
+            <span class="testimonial-card__name">Amit Sharma</span>
+            <span class="testimonial-card__tag">3-BHK Apartment, Kanpur</span>
+          </div>
+        </div>
+        
+        <!-- Review 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="testimonial-card__text">
+            "Bespoke execution with absolute transparency. They delivered exact Calacatta marble matching the 3D renders. The lighting plan creates a fantastic mood in our drawing room."
+          </p>
+          <div class="testimonial-card__author">
+            <span class="testimonial-card__name">Pooja Singhania</span>
+            <span class="testimonial-card__tag">Luxury Villa, Swaroop Nagar</span>
+          </div>
+        </div>
+        
+        <!-- Review 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="testimonial-card__text">
+            "They handled our corporate headquarters layout design completely. The ergonomic flow, modular cabins, and travertine lobby exceed expectations. Highly recommended."
+          </p>
+          <div class="testimonial-card__author">
+            <span class="testimonial-card__name">Vikram Goel</span>
+            <span class="testimonial-card__tag">Director, Goel Logistics</span>
           </div>
         </div>
       </div>
@@ -642,124 +1008,118 @@
   <!-- About The Heaven Works Section -->
   <section id="about" class="about-section">
     <div class="about-container">
-      <!-- Modern Editorial Layout -->
-      <div class="about-layout">
+      <div class="about-grid">
         <!-- Content Column (Left on Desktop) -->
-        <div class="about-content">
-          <!-- Main Section Header -->
-          <div class="about-header">
-            <span class="about-subtitle about-reveal">ABOUT THE HEAVEN WORKS</span>
-            <h2 class="about-title about-reveal about-reveal--delay-1">Designing Meaningful Spaces With Purpose</h2>
-            <p class="about-description about-reveal about-reveal--delay-2">
+        <div class="about-content-col">
+          <div class="about-header about-reveal">
+            <span class="about-subtitle">ABOUT THE HEAVEN WORKS</span>
+            <h2 class="about-title">Designing Meaningful Spaces With Purpose</h2>
+            <p class="about-description">
               At The Heaven Works, every project begins with understanding the people who will experience the space. We believe interiors should be functional, timeless, and deeply connected to the lifestyle of those who live within them.
             </p>
           </div>
 
-          <!-- Founder Note Block -->
-          <div class="about-founder-story">
-            <span class="about-founder-label about-reveal about-reveal--delay-1">FOUNDER'S NOTE</span>
-            <h3 class="about-founder-title about-reveal about-reveal--delay-2">Led By Simran Saini</h3>
-            <p class="about-founder-text about-reveal about-reveal--delay-3">
-              Founded by Simran Saini, The Heaven Works was built on the belief that exceptional interiors are created through thoughtful planning, attention to detail, and a deep understanding of client needs. Every project is tailored around lifestyle, functionality, and long-term comfort while maintaining a commitment to refined execution and timeless design principles. From layouts and material selections to the smallest finishing details, each space is carefully considered to create interiors that remain elegant, relevant, and beautiful for years to come.
+          <!-- Founder Segment (Clean presentation, no large card) -->
+          <div class="about-founder-profile about-reveal about-reveal--delay-1">
+            <div class="about-founder-header">
+              <span class="founder-label">FOUNDER</span>
+              <h3 class="founder-name">Simran Saini</h3>
+            </div>
+            <p class="founder-story">
+              Founded on the belief that exceptional interiors are created through thoughtful planning, attention to detail, and a deep understanding of client needs. Every project is tailored around lifestyle, functionality, and long-term comfort while maintaining a commitment to refined execution and timeless design principles. From layouts and material selections to the smallest finishing details, each space is carefully considered to create interiors that remain elegant, relevant, and beautiful for years to come.
             </p>
+          </div>
+
+          <!-- Trust Highlights List -->
+          <div class="about-trust-highlights about-reveal about-reveal--delay-2">
+            <div class="trust-highlight-item">
+              <span class="trust-icon">✓</span>
+              <span class="trust-text">Personalized Design Process</span>
+            </div>
+            <div class="trust-highlight-item">
+              <span class="trust-icon">✓</span>
+              <span class="trust-text">Premium Material Selection</span>
+            </div>
+            <div class="trust-highlight-item">
+              <span class="trust-icon">✓</span>
+              <span class="trust-text">Transparent Execution</span>
+            </div>
+            <div class="trust-highlight-item">
+              <span class="trust-icon">✓</span>
+              <span class="trust-text">Detail-Oriented Planning</span>
+            </div>
           </div>
         </div>
 
-        <!-- Founder Image Column (Right on Desktop) -->
-        <div class="about-image-column about-reveal about-reveal--delay-3">
+        <!-- Founder Portrait Column (Right on Desktop) -->
+        <div class="about-image-col about-reveal about-reveal--delay-2">
           <div class="about-image-wrapper">
-            <img src="images/founder-image-1.jpg" alt="Simran Saini, Founder of The Heaven Works" class="about-founder-img" loading="lazy">
+            <img src="images/founder-image-1.webp" alt="Simran Saini, Founder of The Heaven Works" class="about-founder-img" loading="lazy">
+            <div class="about-image-overlay">
+              <span class="overlay-role">FOUNDER &amp; CREATIVE DIRECTOR</span>
+              <span class="overlay-name">Simran Saini</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- Contact & Consultation Form Section -->
   <section id="contact" class="contact-section">
     <div class="contact-container">
-      
-      <!-- Section Header -->
-      <div class="contact-header contact-reveal">
-        <span class="contact-subtitle">CONTACT</span>
-        <h2 class="contact-title">Let's Design Something Beautiful Together</h2>
-        <p class="contact-description">
-          Whether you're planning a complete home transformation, a modular kitchen, a luxury living space, or a commercial interior project, we'd love to hear about your vision.
-        </p>
-      </div>
-
-      <!-- 2 Column Layout Grid -->
       <div class="contact-grid">
         
-        <!-- Left Column: Contact Information -->
-        <div class="contact-info contact-reveal contact-reveal--delay-1">
-          <div class="contact-info-list">
-            
-            <div class="contact-info-item">
-              <span class="contact-info-label">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" class="contact-info-icon" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-                Phone
-              </span>
-              <a href="tel:+919876543210" class="contact-info-value">+91 98765 43210</a>
+        <!-- Left Column: Storytelling & Trust Indicators -->
+        <div class="contact-content-col contact-reveal">
+          <span class="contact-subtitle">CONTACT</span>
+          <h2 class="contact-title">Let's Design Something Beautiful Together</h2>
+          <p class="contact-description">
+            Whether you're planning a complete home transformation, a modular kitchen, a luxury living space, or a commercial interior project, we'd love to hear about your vision.
+          </p>
+
+          <!-- Compact Trust Highlights -->
+          <div class="contact-trust-list">
+            <div class="contact-trust-item">
+              <span class="contact-trust-icon">✓</span>
+              <span class="contact-trust-text">Personalized Design Consultation</span>
             </div>
-            
-            <div class="contact-info-item">
-              <span class="contact-info-label">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" class="contact-info-icon" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                </svg>
-                WhatsApp
-              </span>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="contact-info-value">+91 98765 43210</a>
+            <div class="contact-trust-item">
+              <span class="contact-trust-icon">✓</span>
+              <span class="contact-trust-text">Transparent Process</span>
             </div>
-            
-            <div class="contact-info-item">
-              <span class="contact-info-label">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" class="contact-info-icon" aria-hidden="true">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                Email
-              </span>
-              <a href="mailto:hello@theheavenworks.com" class="contact-info-value">hello@theheavenworks.com</a>
+            <div class="contact-trust-item">
+              <span class="contact-trust-icon">✓</span>
+              <span class="contact-trust-text">Tailored Interior Solutions</span>
             </div>
-            
-            <div class="contact-info-item">
-              <span class="contact-info-label">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" class="contact-info-icon" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                Studio Location
-              </span>
-              <address class="contact-info-value">Civil Lines, Kanpur, Uttar Pradesh, India</address>
-            </div>
-            
-            <div class="contact-info-item">
-              <span class="contact-info-label">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" class="contact-info-icon" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                Working Hours
-              </span>
-              <span class="contact-info-value">Monday – Saturday<br>10:00 AM – 7:00 PM</span>
-            </div>
-            
           </div>
-  
-          <!-- Founder Quote Note -->
-          <div class="contact-founder-note">
-            <p class="contact-note-text">
-              "Every project begins with a conversation. Share your ideas, inspirations, and requirements, and we'll help transform them into a thoughtfully designed space."
-            </p>
+
+          <!-- Refined Contact Info Details -->
+          <div class="contact-info-summary">
+            <div class="info-row-item">
+              <span class="info-label-compact">CALL &amp; WHATSAPP</span>
+              <a href="tel:+919876543210" class="info-link-compact">+91 98765 43210</a>
+            </div>
+            <div class="info-row-item">
+              <span class="info-label-compact">EMAIL INQUIRIES</span>
+              <a href="mailto:hello@theheavenworks.com" class="info-link-compact">hello@theheavenworks.com</a>
+            </div>
+            <div class="info-row-item">
+              <span class="info-label-compact">STUDIO ADDRESS</span>
+              <address class="info-address-compact">Civil Lines, Kanpur, Uttar Pradesh, India</address>
+            </div>
+            <div class="info-row-item">
+              <span class="info-label-compact">STUDIO HOURS</span>
+              <span class="info-text-compact">Mon – Sat: 10:00 AM – 7:00 PM</span>
+            </div>
           </div>
         </div>
-  
-        <!-- Right Column: Luxury Contact Form -->
-        <div class="contact-form-container contact-reveal contact-reveal--delay-2">
+
+        <!-- Right Column: Luxury Consultation Form Card -->
+        <div class="contact-form-card contact-reveal contact-reveal--delay-1">
+          <h3 class="form-card-title">Book a Consultation</h3>
+          <p class="form-card-subtitle">Fill in the details below, and our design team will connect with you.</p>
+          
           <form id="contact-form" class="contact-form" novalidate>
             <div class="form-grid">
               
@@ -833,7 +1193,6 @@
                 <textarea id="contact-details" name="details" class="form-textarea" placeholder="Tell us more about your space, timeline, and layout ideas..." rows="3"></textarea>
                 <span class="form-error" id="error-details" aria-live="polite"></span>
               </div>
-              
             </div>
   
             <!-- Submit Button -->
@@ -849,7 +1208,202 @@
             <div class="form-status" id="form-status-message" aria-live="polite"></div>
           </form>
         </div>
-  
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq-section">
+    <div class="faq-container">
+      
+      <!-- Section Header -->
+      <div class="faq-header faq-reveal">
+        <span class="faq-subtitle">FAQ</span>
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <p class="faq-description">
+          Everything you need to know before starting your interior design journey with The Heaven Works.
+        </p>
+      </div>
+
+      <!-- FAQ Layout Grid (2 Columns on Desktop) -->
+      <div class="faq-grid">
+        
+        <!-- Column 1 -->
+        <div class="faq-col">
+          <!-- FAQ 1 (Default Open) -->
+          <div class="faq-item active faq-reveal">
+            <button class="faq-question-btn" aria-expanded="true">
+              <span class="faq-question-text">What interior design services do you offer?</span>
+              <span class="faq-toggle-icon">−</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  We offer end-to-end interior design services, including residential design (full home interiors, living rooms, bedrooms, modular kitchens, wardrobes) and commercial interiors (offices, retail, and hospitality spaces).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">Do you provide complete turnkey interior solutions?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  Yes. From spatial layout planning and 3D visualizations to civil works, electrical, plumbing, carpentry, and final styling, we manage the entire project from concept to handover.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">How long does an interior design project typically take?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  Depending on the project scope and complexity, a standard modular kitchen or bedroom takes about 4–6 weeks, while a complete residential turnkey home interior project is typically delivered in 10–12 weeks.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">Can you customize designs according to our lifestyle and requirements?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  Absolutely. We believe every space should reflect its occupants. Every layout, material choice, and finish is customized to align with your daily routine, functional needs, and design preferences.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">Do you provide 3D design visualizations before execution?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  Yes, we provide detailed 3D photorealistic render visualizations. This allows you to walk through your future home virtual-model and approve every color, texture, and furniture layout before execution starts.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="faq-col">
+          <!-- FAQ 6 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">What is included in your consultation process?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  Our consultation includes understanding your requirements, site measurements, space planning, material suggestions, and a detailed budget estimation to help you make an informed decision.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 7 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">Do you handle material selection and procurement?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  Yes, we manage the sourcing, quality checks, and procurement of all materials, finishes, and fixtures from our trusted partner manufacturers, ensuring premium quality and fair pricing.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 8 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">How do you ensure project quality and timely delivery?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  We employ strict quality control protocols, hold regular on-site supervisors, and coordinate structured project timelines. This helps us ensure meticulous craftsmanship and timely handover.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 9 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">Do you work on residential as well as commercial projects?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  Yes. We specialize in luxury residential projects (apartments, villas, penthouses) as well as commercial interiors (corporate offices, retail showrooms, boutique cafes).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 10 -->
+          <div class="faq-item faq-reveal">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">How can I book a consultation with The Heaven Works?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-content">
+                <div class="faq-answer-inner">
+                  You can book a consultation by filling out the form in the Contact section above, clicking "Book Consultation," or by reaching out to us directly via Phone or WhatsApp at +91 98765 43210.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium CTA Section -->
+  <section class="premium-cta-section" id="premium-cta">
+    <div class="premium-cta-container">
+      <div class="premium-cta-card">
+        <!-- Left Column: Story Storytelling -->
+        <div class="premium-cta-content">
+          <span class="premium-cta-label">READY TO START?</span>
+          <h2 class="premium-cta-title">Let's Design Something Extraordinary Together</h2>
+          <p class="premium-cta-description">Book a complimentary consultation and discover how thoughtful design can transform your space.</p>
+        </div>
+        <!-- Right Column: Actions -->
+        <div class="premium-cta-actions">
+          <a href="#contact" class="btn-primary-cta">Book Consultation</a>
+          <a href="#projects" class="btn-secondary-cta">View Portfolio</a>
+        </div>
       </div>
     </div>
   </section>
@@ -878,9 +1432,10 @@
           <h4 class="footer-col-title">Quick Links</h4>
           <ul class="footer-link-list">
             <li><a href="#hero-section" class="footer-link">Home</a></li>
-            <li><a href="#projects" class="footer-link">Projects</a></li>
-            <li><a href="#services" class="footer-link">Services</a></li>
+            <li><a href="#categories" class="footer-link">Categories</a></li>
+            <li><a href="#services" class="footer-link">Solutions</a></li>
             <li><a href="#process" class="footer-link">Process</a></li>
+            <li><a href="#why-choose-us" class="footer-link">Why Us</a></li>
             <li><a href="#about" class="footer-link">About</a></li>
             <li><a href="#contact" class="footer-link">Contact</a></li>
           </ul>
@@ -978,18 +1533,18 @@
         </p>
       </div>
     </div>
-    
-  </div>
-</footer>
+  </footer>
 
   <!-- External JavaScript Files -->
   <script src="js/navbar.js"></script>
   <script src="js/hero-slider.js"></script>
   <script src="js/projects-marquee.js"></script>
+  <script src="js/stats.js"></script>
   <script src="js/services.js"></script>
   <script src="js/process.js"></script>
   <script src="js/about.js"></script>
   <script src="js/contact.js"></script>
   <script src="js/footer.js"></script>
+  <script src="js/faq.js"></script>
 </body>
 </html>
